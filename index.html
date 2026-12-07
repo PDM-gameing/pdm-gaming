@@ -223,6 +223,31 @@ header{background:rgba(17,17,32,.96);border-bottom:1px solid #30234d;backdrop-fi
 @media(min-width:700px){.panel{max-width:950px;margin:auto}.hero-banner{max-width:950px;margin:22px auto 16px}.promo-strip{max-width:950px;margin:0 auto 18px}.account-grid{grid-template-columns:repeat(3,minmax(0,1fr))}#products{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:370px){.account-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.account-tile{padding:10px}.hero-banner h1{font-size:25px}.bottom button{font-size:10px}}
 
+
+/* PDM GAMING VISUAL UPGRADE */
+:root{--pdm-violet:#8b5cf6;--pdm-pink:#ec4899;--pdm-glass:rgba(29,20,49,.88)}
+body{background:radial-gradient(ellipse at 10% 0%,#35205d 0,transparent 34%),radial-gradient(ellipse at 100% 35%,#4b174d 0,transparent 30%),#090713!important;color:#f7f1ff!important}
+header,.bottom{background:rgba(19,13,32,.96)!important;border-color:#65428b!important;backdrop-filter:blur(18px)}
+.card,.product{background:linear-gradient(145deg,#211832,#151122)!important;border:1px solid #493263!important;box-shadow:0 10px 26px #0005, inset 0 1px #ffffff0b!important;color:#f7f1ff}
+.panel h2,.panel h3{color:#fff}
+.muted,.notice{color:#c5b5dc!important}
+.btn,.buy,.wallet-action{background:linear-gradient(110deg,#743de0,#d735a4)!important;border:1px solid #bd83ff!important;border-radius:13px!important;box-shadow:0 6px 18px #8b35d455!important;color:white!important;min-height:44px;font-weight:800}
+button{transition:transform .16s ease,filter .16s ease}
+button:active{transform:scale(.97);filter:brightness(1.15)}
+.chatbox{height:300px!important;background:radial-gradient(circle at 15% 20%,#42236b66 0 2px,transparent 3px),radial-gradient(circle at 80% 65%,#e34eae33 0 2px,transparent 3px),linear-gradient(135deg,#171127,#241538)!important;border:1px solid #70469a!important;border-radius:18px!important;box-shadow:inset 0 0 30px #0007}
+.message{background:linear-gradient(135deg,#302044,#21172f)!important;border:1px solid #60417c;color:#fff!important;border-radius:14px!important;box-shadow:0 4px 12px #0004}
+.message:before{content:'✦ ';color:#e879f9}.message.mine{background:linear-gradient(135deg,#4d2366,#792b69)!important}
+.chatinput input,.field input,.field select,.field textarea,.search input{background:#171126!important;color:#fff!important;border:1px solid #5a3c79!important;border-radius:12px!important}
+.hero-banner{position:relative;overflow:hidden;background:linear-gradient(120deg,#160c2d,#48206d 55%,#a52c82)!important;border:1px solid #8e5ac1;box-shadow:0 15px 40px #6e2b9b55}
+.hero-banner:after{content:'♛  ✦  🎮  ✦  ♛';display:block;text-align:right;color:#f4c7ff;letter-spacing:9px;font-size:19px;margin-top:12px;opacity:.85}
+#adminOrdersBox,#adminProductsBox,#adminWalletBox{background:linear-gradient(145deg,#f8f5ff,#eee7fa)!important;color:#251638!important}
+#adminOrdersBox h2,#adminProductsBox h2,#adminWalletBox h2{color:#54218a!important;font-weight:900}
+#adminOrdersBox button,#adminProductsBox button,#adminWalletBox button{background:linear-gradient(110deg,#7c3aed,#db379c)!important;color:white!important;border:0!important;border-radius:11px!important;padding:11px 15px!important;font-weight:800}
+#adminOrdersBox>div,#adminProductsBox>div,#adminWalletBox>div{background:#fff!important;color:#281b38!important;border:1px solid #e4d7f4!important;border-radius:15px!important;box-shadow:0 6px 20px #4b247315}
+.match-loader{text-align:center;padding:26px!important}.loader-orbit{font-size:40px;animation:pdmPulse 1s infinite alternate}.match-loader strong{display:block;font-size:30px;color:#f08bd1;margin:12px}.match-progress{height:8px;background:#39274f;border-radius:9px;overflow:hidden}.match-progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8b5cf6,#ec4899);transition:width .4s}
+@keyframes pdmPulse{to{transform:scale(1.12);filter:drop-shadow(0 0 12px #d946ef)}}
+@media(min-width:700px){.panel{max-width:900px;margin:auto}.banner{max-width:900px;margin:18px auto}}
+
 </style>
 </head>
 <body>
@@ -263,7 +288,7 @@ header{background:rgba(17,17,32,.96);border-bottom:1px solid #30234d;backdrop-fi
  <div class="card" style="margin-top:18px">
   <h3>🏪 Trở thành người bán</h3>
   <p>Đăng ký để giới thiệu tài khoản game của bạn.</p>
-  <button class="btn" onclick="alert('Chức năng đăng ký người bán sẽ được phát triển ở phiên bản tiếp theo.')">Đăng ký bán acc</button>
+  <button class="btn" onclick="openTab('seller')">🏪 Đăng ký bán acc</button>
  </div>
 </section>
 
@@ -878,7 +903,7 @@ async function sendMessage(){
     return;
   }
 
-  const name = myProfile?.name || user.email || "Người chơi";
+  const name = "User";
 
   const { error } = await window.sb
     .from("world_messages")
@@ -920,7 +945,7 @@ async function loadWorldMessages(){
     msg.className = "message";
 
     const name = document.createElement("b");
-    name.textContent = item.username || "Người chơi";
+    name.textContent = "👤 User";
 
     const content = document.createElement("div");
     content.textContent = item.message || "";
@@ -1064,27 +1089,32 @@ avatar_url: avatarUrl || myProfile?.avatar_url || null
 function escapeHTML(s){
  return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
+let pdmFindCountdownTimer = null;
 function findPlayers(){
  const game=document.getElementById("findgame").value;
  const city=document.getElementById("findcity").value.trim().toLowerCase();
  const rank=document.getElementById("rank").value.trim().toLowerCase();
- const list=profiles.filter(p=>p.game===game&&(!city||p.city.toLowerCase().includes(city))&&(!rank||p.rank.toLowerCase().includes(rank)));
  const box=document.getElementById("players");
- if(!list.length){
-  box.innerHTML="<h3>👥 Kết quả</h3><p>Chưa có game thủ phù hợp. Hãy tạo hồ sơ và thử lại sau.</p>";
-  return;
- }
- box.innerHTML="<h3>👥 Kết quả tìm kiếm</h3>"+list.map(p=>`
- <div class="card player">
-  <div class="avatar">🎮</div>
-  <div class="playerinfo">
-   <b>${escapeHTML(p.name)}</b><br>
-   <span class="muted">${escapeHTML(p.game)} • ${escapeHTML(p.city)}</span><br>
-   <span class="tag">${escapeHTML(p.rank||"Chưa có rank")}</span>
-   <span class="tag">${escapeHTML(p.mic)}</span>
-  </div>
- </div>`).join("");
+ if(pdmFindCountdownTimer) clearInterval(pdmFindCountdownTimer);
+ let seconds=60;
+ box.innerHTML=`<div class="match-loader card"><div class="loader-orbit">🎮</div><h3>Đang tìm đồng đội...</h3><p>Đang tải và ghép hồ sơ người chơi phù hợp.</p><strong id="findCountdown">01:00</strong><div class="match-progress"><i id="findProgress"></i></div></div>`;
+ const tick=()=>{
+   const el=document.getElementById('findCountdown');
+   const bar=document.getElementById('findProgress');
+   if(el)el.textContent=`00:${String(seconds).padStart(2,'0')}`;
+   if(bar)bar.style.width=((60-seconds)/60*100)+'%';
+   if(seconds<=0){clearInterval(pdmFindCountdownTimer);pdmFindCountdownTimer=null;
+     const list=profiles.filter(p=>p.game===game&&(!city||String(p.city||'').toLowerCase().includes(city))&&(!rank||String(p.rank||'').toLowerCase().includes(rank)));
+     if(!list.length){box.innerHTML='<div class="card"><h3>👥 Chưa tìm thấy đồng đội</h3><p>Chưa có hồ sơ phù hợp. Bạn có thể thử game hoặc khu vực khác.</p></div>';return;}
+     box.innerHTML='<h3>✨ Đã tìm thấy '+list.length+' game thủ</h3>'+list.map(p=>`<div class="card player"><div class="avatar">🎮</div><div class="playerinfo"><b>${escapeHTML(p.name||'User')}</b><br><span class="muted">${escapeHTML(p.game||game)} • ${escapeHTML(p.city||'Chưa cập nhật')}</span><br><span class="tag">${escapeHTML(p.rank||'Chưa có rank')}</span><span class="tag">${escapeHTML(p.mic||'Chưa rõ mic')}</span></div></div>`).join('');
+     return;
+   }
+   seconds--;
+ };
+ tick();
+ pdmFindCountdownTimer=setInterval(tick,1000);
 }
+
 const saved=localStorage.getItem("pdmProfile");
 if(saved){
  try{
