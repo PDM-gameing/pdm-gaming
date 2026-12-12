@@ -274,6 +274,7 @@ button:active{transform:scale(.97);filter:brightness(1.15)}
  <div class="hero-actions">
   <button class="btn hero-primary" onclick="openTab('shop')">Khám phá cửa hàng <span>→</span></button>
   <button class="btn hero-secondary" onclick="openTab('seller')">Đăng ký bán acc</button>
+  <button class="btn hero-secondary" onclick="openTab('ai-video')">🎬 Tạo video AI</button>
  </div>
  <div class="hero-pills"><span>🛡️ Hỗ trợ khách hàng</span><span>💬 Cộng đồng game thủ</span><span>💎 Phí nền tảng minh bạch</span></div>
 </div>
@@ -401,6 +402,30 @@ button:active{transform:scale(.97);filter:brightness(1.15)}
 </section>
 
 
+<!-- PHATS AI VIDEO -->
+<section id="ai-video" class="panel">
+ <div class="section-heading"><div><span class="eyebrow">PDM CREATIVE STUDIO</span><h2>🎬 PHATS AI VIDEO</h2><p class="muted">Biến ảnh sản phẩm thành video quảng cáo 60–120 giây.</p></div></div>
+ <div class="card" style="background:linear-gradient(135deg,#211044,#642078,#a52b83);color:white;border:1px solid #9252bb">
+  <h3>✨ Tạo video bán hàng bằng AI</h3><p style="color:#f1defa;line-height:1.6">Tải ảnh sản phẩm, mô tả điểm nổi bật và để AI dựng nội dung quảng cáo. Video hoàn chỉnh sẽ xuất hiện trong lịch sử bên dưới.</p>
+  <div class="tag">Ảnh sản phẩm</div><div class="tag">Kịch bản quảng cáo</div><div class="tag">Giọng đọc AI*</div><div class="tag">MP4*</div>
+  <small style="color:#e7d5f1">*Tùy nhà cung cấp AI được cấu hình trên máy chủ.</small>
+ </div>
+ <div class="card">
+  <h3>1. Ảnh sản phẩm</h3>
+  <div class="field"><label>Chọn ảnh sản phẩm (tối đa 10 MB)</label><input id="pdmAiImage" type="file" accept="image/png,image/jpeg,image/webp"><div id="pdmAiImagePreview" style="margin-top:8px"></div></div>
+  <h3>2. Nội dung quảng cáo</h3>
+  <div class="field"><label>Tên sản phẩm</label><input id="pdmAiProductName" maxlength="120" placeholder="Ví dụ: Tai nghe gaming không dây"></div>
+  <div class="field"><label>Điểm nổi bật / ưu đãi</label><textarea id="pdmAiPrompt" rows="4" maxlength="1500" placeholder="Mô tả công dụng, ưu điểm, giá bán, ưu đãi và lời kêu gọi mua hàng..."></textarea></div>
+  <div class="field"><label>Thời lượng video</label><select id="pdmAiDuration"><option value="60">60 giây</option><option value="90">90 giây</option><option value="120">120 giây</option></select></div>
+  <div class="field"><label>Tỷ lệ khung hình</label><select id="pdmAiRatio"><option value="9:16">9:16 – TikTok / Reels</option><option value="1:1">1:1 – Bài đăng vuông</option><option value="16:9">16:9 – YouTube</option></select></div>
+  <div class="wallet-balance"><div>Thanh toán bằng ví PDM</div><strong id="pdmAiBalance">Đang tải...</strong><small id="pdmAiPrice">Giá tạo video sẽ hiển thị khi quản trị viên cấu hình.</small></div>
+  <button class="wallet-action" id="pdmAiCreateBtn" onclick="pdmAiCreateVideo()">🚀 Tạo video bằng AI</button>
+  <p class="notice">Phí sẽ được trừ từ ví khi máy chủ chấp nhận yêu cầu. Nếu quá trình tạo video thất bại, hệ thống hoàn phí theo trạng thái giao dịch. Không gửi ảnh chứa thông tin cá nhân hoặc bí mật.</p>
+  <div id="pdmAiStatus" class="muted" style="margin-top:12px" aria-live="polite"></div>
+ </div>
+ <div class="card"><h3>📽️ Video đã tạo</h3><button class="btn" onclick="pdmAiLoadJobs()">Làm mới lịch sử</button><div id="pdmAiJobs" style="margin-top:12px">Đăng nhập để xem lịch sử video.</div></div>
+</section>
+
 <!-- ACCOUNT DASHBOARD -->
 <section id="account" class="panel">
  <div class="section-heading"><div><span class="eyebrow">MY PDM</span><h2>👤 Tài khoản của tôi</h2><p class="muted">Quản lý hồ sơ, số dư và hoạt động mua bán.</p></div></div>
@@ -408,6 +433,7 @@ button:active{transform:scale(.97);filter:brightness(1.15)}
   <button class="account-tile" onclick="openTab('profile')"><span>🪪</span><b>Thông tin khách hàng</b><small>Hồ sơ, Facebook, Zalo và liên lạc</small></button>
   <button class="account-tile" onclick="openTab('notifications')"><span>🔔</span><b>Thông báo</b><small>Tin mới và cập nhật đơn hàng</small></button>
   <button class="account-tile" onclick="openTab('wallet')"><span>💳</span><b>Nạp tiền</b><small>Số dư và yêu cầu nạp ví</small></button>
+  <button class="account-tile" onclick="openTab('ai-video')"><span>🎬</span><b>PHATS AI VIDEO</b><small>Tạo video quảng cáo từ ảnh sản phẩm</small></button>
   <button class="account-tile" onclick="openTab('withdraw')"><span>🏦</span><b>Rút tiền</b><small>Gửi yêu cầu rút số dư khả dụng</small></button>
   <button class="account-tile" onclick="openTab('history')"><span>📜</span><b>Lịch sử</b><small>Lịch sử mua hàng và giao dịch ví</small></button>
   <button class="account-tile" onclick="openTab('sold')"><span>📦</span><b>Tài khoản đã bán</b><small>Đơn bán và tiền thực nhận</small></button>
@@ -1816,6 +1842,38 @@ async function initPdmExtras(){
   showPdmWelcome();
   window.sb.auth.onAuthStateChange(()=>{updateAuthButtons();});
 }
+// PHATS AI VIDEO — giao diện gọi RPC bảo mật, không tự trừ số dư ở trình duyệt.
+const PDM_AI_BUCKET='ai-video-inputs';
+const PDM_AI_MAX_IMAGE=10*1024*1024;
+const pdmAiEsc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pdmAiMoney=v=>new Intl.NumberFormat('vi-VN',{style:'currency',currency:'VND',maximumFractionDigits:0}).format(Number(v)||0);
+document.addEventListener('change',e=>{if(e.target?.id==='pdmAiImage'){const f=e.target.files?.[0],box=document.getElementById('pdmAiImagePreview');if(!box)return;if(!f){box.innerHTML='';return;}if(!/^image\/(png|jpeg|webp)$/.test(f.type)||f.size>PDM_AI_MAX_IMAGE){e.target.value='';box.textContent='Ảnh không hợp lệ hoặc vượt quá 10 MB.';return;}const url=URL.createObjectURL(f);box.innerHTML=`<img src="${url}" alt="Ảnh sản phẩm xem trước" style="max-width:100%;max-height:190px;object-fit:contain;border-radius:12px">`;}});
+async function pdmAiLoadBalance(){const el=document.getElementById('pdmAiBalance');if(!el)return;const {data:{user}}=await window.sb.auth.getUser();if(!user){el.textContent='Đăng nhập để xem số dư';return;}const {data,error}=await window.sb.from('wallet_balances').select('balance').eq('user_id',user.id).maybeSingle();el.textContent=error?'Không tải được số dư':pdmAiMoney(data?.balance||0);const {data:cfg}=await window.sb.from('pdm_ai_video_settings').select('price_per_minute_vnd,enabled').eq('id',true).maybeSingle();const price=document.getElementById('pdmAiPrice');if(price){if(cfg?.enabled&&Number(cfg.price_per_minute_vnd)>0){const mins=Math.ceil(Number(document.getElementById('pdmAiDuration')?.value||60)/60);price.textContent=`Dự kiến: ${pdmAiMoney(Number(cfg.price_per_minute_vnd)*mins)} • ${mins} phút tính phí.`;}else price.textContent='Dịch vụ đang chờ quản trị viên cấu hình nhà cung cấp và giá.';}}
+async function pdmAiLoadJobs(){const box=document.getElementById('pdmAiJobs');if(!box)return;const {data:{user}}=await window.sb.auth.getUser();if(!user){box.textContent='Vui lòng đăng nhập để xem lịch sử.';return;}const {data:rows,error}=await window.sb.from('pdm_ai_video_jobs').select('id,product_name,duration_seconds,cost_vnd,status,output_url,error_message,created_at').eq('user_id',user.id).order('created_at',{ascending:false}).limit(30);if(error){box.textContent='Chưa tải được lịch sử. Hãy chạy SQL cài đặt trước.';return;}if(!rows?.length){box.textContent='Bạn chưa tạo video nào.';return;}box.innerHTML=rows.map(r=>`<div class="card" style="margin:10px 0"><b>${pdmAiEsc(r.product_name||'Video sản phẩm')}</b><p class="muted">${r.duration_seconds}s • ${pdmAiMoney(r.cost_vnd)} • ${new Date(r.created_at).toLocaleString('vi-VN')}</p><p>${r.status==='completed'?'✅ Hoàn tất':r.status==='failed'?'❌ Thất bại – đã yêu cầu hoàn phí':r.status==='processing'?'🎞️ Đang xử lý':'⏳ Đang chờ xử lý'}</p>${r.output_url&&r.status==='completed'?`<video controls playsinline preload="metadata" src="${pdmAiEsc(r.output_url)}" style="width:100%;border-radius:12px"></video><a href="${pdmAiEsc(r.output_url)}" target="_blank" rel="noopener">Mở / tải video MP4</a>`:''}${r.status==='failed'&&r.error_message?`<small class="muted">${pdmAiEsc(r.error_message)}</small>`:''}</div>`).join('');}
+async function pdmAiCreateVideo(){
+ const btn=document.getElementById('pdmAiCreateBtn'),status=document.getElementById('pdmAiStatus');
+ const {data:{user}}=await window.sb.auth.getUser();if(!user){alert('Vui lòng đăng nhập PDM GAMING trước.');return;}
+ const file=document.getElementById('pdmAiImage')?.files?.[0],product=document.getElementById('pdmAiProductName')?.value.trim(),prompt=document.getElementById('pdmAiPrompt')?.value.trim(),duration=Number(document.getElementById('pdmAiDuration')?.value||60),ratio=document.getElementById('pdmAiRatio')?.value||'9:16';
+ if(!file){alert('Bạn chưa chọn ảnh sản phẩm.');return;}if(!/^image\/(png|jpeg|webp)$/.test(file.type)||file.size>PDM_AI_MAX_IMAGE){alert('Ảnh phải là JPG, PNG hoặc WEBP và tối đa 10 MB.');return;}if(!product||!prompt){alert('Vui lòng nhập tên sản phẩm và nội dung quảng cáo.');return;}if(![60,90,120].includes(duration)){alert('Thời lượng không hợp lệ.');return;}
+ btn.disabled=true;btn.textContent='Đang tải ảnh và gửi yêu cầu...';status.textContent='Đang chuẩn bị yêu cầu tạo video.';
+ let imagePath=null;
+ try{
+  const ext=file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg';imagePath=`${user.id}/${crypto.randomUUID()}.${ext}`;
+  const {error:uploadError}=await window.sb.storage.from(PDM_AI_BUCKET).upload(imagePath,file,{contentType:file.type,upsert:false});if(uploadError)throw uploadError;
+  const {data:job,error:rpcError}=await window.sb.rpc('pdm_ai_video_create_job',{p_image_path:imagePath,p_product_name:product,p_prompt:prompt,p_duration_seconds:duration,p_aspect_ratio:ratio});if(rpcError)throw rpcError;
+  status.textContent=`Đã ghi nhận yêu cầu ${job?.job_id||''}. Đang chuyển sang máy chủ tạo video...`;
+  const {data:invokeData,error:invokeError}=await window.sb.functions.invoke('pdm-ai-video',{body:{job_id:job.job_id}});if(invokeError)throw invokeError;
+  status.textContent=invokeData?.message||'Yêu cầu đã được chuyển xử lý. Đang theo dõi tiến độ...';
+  await pdmAiLoadBalance();await pdmAiLoadJobs();
+  for(let attempt=0;attempt<18;attempt++){await new Promise(resolve=>setTimeout(resolve,10000));const {data:check,error:checkError}=await window.sb.functions.invoke('pdm-ai-video',{body:{job_id:job.job_id,action:'status'}});if(checkError)continue;if(check?.status==='completed'){status.textContent='🎉 Video đã hoàn tất! Bạn có thể xem và tải MP4 trong lịch sử.';break;}if(check?.status==='failed'){status.textContent='Video thất bại. Hệ thống đã xử lý hoàn phí nếu đã trừ tiền.';break;}status.textContent='AI đang dựng video... Bạn có thể rời trang và quay lại xem lịch sử sau.';}
+  await pdmAiLoadBalance();await pdmAiLoadJobs();
+ }catch(err){status.textContent='Không thể tạo video: '+(err?.message||'Lỗi không xác định');alert('Không thể tạo video. '+(err?.message||'Vui lòng thử lại.'));if(imagePath){try{await window.sb.storage.from(PDM_AI_BUCKET).remove([imagePath]);}catch(_){}}await pdmAiLoadBalance();await pdmAiLoadJobs();}
+ finally{btn.disabled=false;btn.textContent='🚀 Tạo video bằng AI';}
+}
+window.addEventListener('load',()=>{const f=document.getElementById('ai-video');if(f){pdmAiLoadBalance();pdmAiLoadJobs();}});
+const pdmOriginalOpenTab=window.openTab;window.openTab=function(id,btn){pdmOriginalOpenTab(id,btn);if(id==='ai-video'){pdmAiLoadBalance();pdmAiLoadJobs();}};
+document.getElementById('pdmAiDuration')?.addEventListener('change',pdmAiLoadBalance);
+
 initPdmExtras();
 </script>
 
