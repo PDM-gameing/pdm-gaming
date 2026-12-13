@@ -9,22 +9,152 @@
 <body><header><b>✦ PHATS AI VIDEO FREE</b><p>Dựng video từ ảnh, chữ và hiệu ứng — không cần Runway API.</p></header>
 <main class="wrap">
 <section class="card"><h2>1. Tải ảnh lên</h2><label>Chọn nhiều ảnh (JPG, PNG, WebP)</label><input id="images" type="file" accept="image/*" multiple><div id="thumbs" class="thumbs"></div><p class="note">Mẹo: chọn 3–10 ảnh rõ nét để làm video giới thiệu sản phẩm.</p></section>
-<section class="card"><h2>2. Nội dung video</h2><label>Tên sản phẩm / chủ đề</label><input id="title" type="text" maxlength="80" placeholder="Ví dụ: Bộ sưu tập mới của PDM GAMING"><label>Nội dung phụ / lời giới thiệu</label><textarea id="subtitle" maxlength="240" placeholder="Nhập nội dung muốn hiển thị trên video..."></textarea><div class="grid"><div><label>Thời lượng</label><select id="duration"><option value="60">60 giây</option><option value="90">90 giây</option><option value="120">120 giây</option></select></div><div><label>Tỷ lệ khung hình</label><select id="ratio"><option value="9:16">Dọc 9:16 (TikTok/Reels)</option><option value="16:9">Ngang 16:9</option><option value="1:1">Vuông 1:1</option></select></div><div><label>Hiệu ứng ảnh</label><select id="effect"><option value="zoom">Zoom chuyển động</option><option value="fade">Chuyển cảnh mờ dần</option><option value="pan">Trượt ngang</option><option value="mono">Đen trắng</option><option value="warm">Tông ấm</option></select></div><div><label>Kiểu chữ</label><select id="font"><option value="bold">Đậm hiện đại</option><option value="clean">Tối giản</option><option value="serif">Sang trọng</option></select></div></div></section>
-<section class="card"><h2>3. Xem trước & xuất video</h2><canvas id="canvas" class="preview" width="720" height="1280"></canvas><div class="row" style="margin-top:12px"><button class="btn secondary" id="previewBtn">Xem thử</button><button class="btn" id="renderBtn">Tạo video miễn phí</button></div><progress id="progress" max="100" value="0" hidden></progress><div id="status" role="status"></div><video id="result" class="preview" controls playsinline hidden style="margin-top:12px"></video><a id="download" class="btn" hidden style="display:inline-block;margin-top:10px;text-decoration:none" download="phats-ai-video.webm">Tải video về máy</a></section>
-<p class="note">Chế độ miễn phí này dựng video chuyển động từ ảnh và chữ, không tự sinh cảnh quay AI mới. Video được xử lý ngay trên trình duyệt; không gọi Runway và không cần API key. Thời lượng dài có thể cần giữ Safari mở trong lúc xuất. Định dạng tải xuống tùy khả năng trình duyệt (MP4 nếu được hỗ trợ, nếu không sẽ là WebM).</p>
+<section class="card"><h2>2. Nội dung video</h2><label>Tên sản phẩm / chủ đề</label><input id="title" type="text" maxlength="80" placeholder="Ví dụ: Bộ sưu tập mới của PDM GAMING"><label>Nội dung phụ / lời giới thiệu</label><textarea id="subtitle" maxlength="240" placeholder="Nhập nội dung muốn hiển thị trên video..."></textarea><div class="grid"><div><label>Thời lượng</label><select id="duration"><option value="60" selected>60 giây (cố định)</option></select></div><div><label>Tỷ lệ khung hình</label><select id="ratio"><option value="9:16">Dọc 9:16 (TikTok/Reels)</option><option value="16:9">Ngang 16:9</option><option value="1:1">Vuông 1:1</option></select></div><div><label>Chuyển động cao cấp</label><select id="effect"><option value="cinematic">Cinematic 3D / Parallax</option><option value="zoom">Zoom điện ảnh</option><option value="pan">Camera trượt ngang</option><option value="orbit">Xoay camera giả lập</option><option value="warm">Ánh vàng sang trọng</option></select></div><div><label>Kiểu chữ</label><select id="font"><option value="bold">Đậm hiện đại</option><option value="clean">Tối giản</option><option value="serif">Sang trọng</option></select></div></div><label>Nhạc nền (không bắt buộc)</label><input id="music" type="file" accept="audio/*"><p class="note">Nếu không tải nhạc, hệ thống tự tạo nhạc nền điện tử nhẹ bằng Web Audio. Chỉ dùng nhạc bạn có quyền sử dụng.</p><label>Chất lượng xuất</label><select id="quality"><option value="1024" selected>1024p – chất lượng cao</option><option value="720">720p – nhẹ hơn cho iPhone</option></select></section>
+<section class="card"><h2>3. Xem trước & xuất video</h2><canvas id="canvas" class="preview" width="1024" height="1820"></canvas><div class="row" style="margin-top:12px"><button class="btn secondary" id="previewBtn">Xem thử</button><button class="btn" id="renderBtn">Tạo video miễn phí</button></div><progress id="progress" max="100" value="0" hidden></progress><div id="status" role="status"></div><video id="result" class="preview" controls playsinline hidden style="margin-top:12px"></video><a id="download" class="btn" hidden style="display:inline-block;margin-top:10px;text-decoration:none" download="phats-ai-video.mp4">Tải video về máy</a></section>
+<p class="note">Bản miễn phí dựng chuyển động điện ảnh 2.5D từ ảnh, chữ, ánh sáng, hạt bụi và hiệu ứng camera; không tự sinh cảnh quay AI mới. Video dài đúng 60 giây, khung dọc 1024 × 1820 (gần chuẩn 9:16) khi chọn 1024p. Xuất ngay trên trình duyệt, không cần Runway/API. Hãy giữ Safari mở và cắm sạc khi dựng. MP4 chỉ xuất được nếu trình duyệt hỗ trợ bộ mã hóa MP4; nếu không, tệp sẽ là WebM.</p>
 </main>
 <script>
-(()=>{const $=id=>document.getElementById(id);let files=[],bitmaps=[],previewTimer=null;const canvas=$('canvas'),ctx=canvas.getContext('2d');
-$('images').addEventListener('change',async e=>{files=[...e.target.files].filter(f=>f.type.startsWith('image/')).slice(0,20);bitmaps=[];$('thumbs').innerHTML='';for(const f of files){const u=URL.createObjectURL(f);const im=new Image();im.src=u;await im.decode();bitmaps.push(im);const t=document.createElement('img');t.src=u;$('thumbs').append(t)}drawFrame(0,0)});
-function dims(){const r=$('ratio').value;return r==='16:9'?[1280,720]:r==='1:1'?[900,900]:[720,1280]}
-function fitCanvas(){const [w,h]=dims();canvas.width=w;canvas.height=h}
-function drawFrame(index,progress){fitCanvas();const w=canvas.width,h=canvas.height;ctx.fillStyle='#080b14';ctx.fillRect(0,0,w,h);if(!bitmaps.length){ctx.fillStyle='#aab6cc';ctx.textAlign='center';ctx.font='bold 34px system-ui';ctx.fillText('PHATS AI VIDEO',w/2,h/2);ctx.font='22px system-ui';ctx.fillText('Tải ảnh lên để bắt đầu',w/2,h/2+48);return}
-const im=bitmaps[index%bitmaps.length],effect=$('effect').value;let scale=Math.max(w/im.width,h/im.height);if(effect==='zoom')scale*=1+progress*.12;let dw=im.width*scale,dh=im.height*scale;let dx=(w-dw)/2,dy=(h-dh)/2;if(effect==='pan')dx-=(dw-w)*progress;ctx.save();if(effect==='mono')ctx.filter='grayscale(1)';if(effect==='warm')ctx.filter='sepia(.35) saturate(1.15)';ctx.drawImage(im,dx,dy,dw,dh);ctx.restore();if(effect==='fade'){ctx.fillStyle=`rgba(5,8,18,${.15+Math.sin(progress*Math.PI)*.35})`;ctx.fillRect(0,0,w,h)}
-const title=$('title').value.trim(),sub=$('subtitle').value.trim();const font=$('font').value;const family=font==='serif'?'Georgia,serif':'system-ui,sans-serif';const titleSize=Math.round(w*.065),subSize=Math.round(w*.038);ctx.textAlign='center';ctx.shadowColor='rgba(0,0,0,.8)';ctx.shadowBlur=14;ctx.fillStyle='#fff';ctx.font=`${font==='clean'?'500':'800'} ${titleSize}px ${family}`;wrapText(title,w/2,h*.76,w*.82,titleSize*1.25);ctx.font=`500 ${subSize}px ${family}`;wrapText(sub,w/2,h*.86,w*.82,subSize*1.45);ctx.shadowBlur=0;ctx.fillStyle='rgba(255,255,255,.8)';ctx.font=`600 ${Math.max(16,w*.022)}px system-ui`;ctx.fillText('PHATS',w/2,h*.95)}
-function wrapText(text,x,y,maxWidth,lineHeight){if(!text)return;const words=text.split(/\s+/);let line='',lines=[];for(const word of words){const test=line?line+' '+word:word;if(ctx.measureText(test).width>maxWidth&&line){lines.push(line);line=word}else line=test}if(line)lines.push(line);lines.slice(0,4).forEach((l,i)=>ctx.fillText(l,x,y+i*lineHeight))}
-$('previewBtn').onclick=()=>{if(!bitmaps.length){$('status').textContent='Hãy tải ít nhất một ảnh trước.';return}let i=0;clearInterval(previewTimer);previewTimer=setInterval(()=>{drawFrame(i%bitmaps.length,(i%100)/100);i++},100);setTimeout(()=>clearInterval(previewTimer),5000);$('status').textContent='Đang xem thử 5 giây.'};
-$('ratio').onchange=()=>drawFrame(0,0);['title','subtitle','effect','font'].forEach(id=>$(id).addEventListener('input',()=>drawFrame(0,0)));
-$('renderBtn').onclick=async()=>{if(!bitmaps.length){$('status').textContent='Hãy tải ít nhất một ảnh trước.';return}const btn=$('renderBtn');btn.disabled=true;$('download').hidden=true;$('result').hidden=true;$('progress').hidden=false;$('progress').value=0;$('status').textContent='Đang dựng video trên thiết bị. Hãy giữ trang này mở...';try{const supported=['video/mp4;codecs=avc1.42E01E','video/mp4','video/webm;codecs=vp9','video/webm'].find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t));if(!supported)throw new Error('Trình duyệt này chưa hỗ trợ xuất video. Hãy thử Safari phiên bản mới.');const stream=canvas.captureStream(25);const recorder=new MediaRecorder(stream,{mimeType:supported,videoBitsPerSecond:2500000});const chunks=[];recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};const done=new Promise((resolve,reject)=>{recorder.onstop=resolve;recorder.onerror=()=>reject(new Error('Không thể ghi video'))});recorder.start(500);const seconds=Number($('duration').value),fps=25,total=seconds*fps;let frame=0;await new Promise(resolve=>{const tick=()=>{const t=frame/fps;const idx=Math.min(bitmaps.length-1,Math.floor(t/(seconds/bitmaps.length)));const local=(t%(seconds/bitmaps.length))/(seconds/bitmaps.length);drawFrame(idx,local);frame++;$('progress').value=Math.round(frame/total*100);if(frame>=total){resolve();return}requestAnimationFrame(tick)};tick()});recorder.stop();await done;stream.getTracks().forEach(t=>t.stop());const blob=new Blob(chunks,{type:supported.split(';')[0]});const url=URL.createObjectURL(blob);$('result').src=url;$('result').hidden=false;$('download').href=url;$('download').download='PHATS-AI-VIDEO.'+(supported.includes('mp4')?'mp4':'webm');$('download').textContent='Tải video '+(supported.includes('mp4')?'MP4':'WebM');$('download').hidden=false;$('status').textContent=`Hoàn tất! Video ${seconds} giây đã được tạo ngay trên thiết bị.`;$('progress').value=100}catch(err){$('status').textContent='Lỗi: '+err.message}finally{btn.disabled=false}};
+(()=> {
+const $=id=>document.getElementById(id);
+let files=[],bitmaps=[],previewTimer=null,musicUrl=null;
+const canvas=$('canvas'),ctx=canvas.getContext('2d',{alpha:false});
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+$('images').addEventListener('change',async e=>{
+  files=[...e.target.files].filter(f=>f.type.startsWith('image/')).slice(0,20);
+  bitmaps=[];$('thumbs').innerHTML='';
+  for(const f of files){
+    const u=URL.createObjectURL(f),im=new Image();im.src=u;await im.decode();bitmaps.push(im);
+    const t=document.createElement('img');t.src=u;$('thumbs').append(t);
+  }
+  drawFrame(0,0);
+});
+$('music').addEventListener('change',e=>{
+  if(musicUrl)URL.revokeObjectURL(musicUrl);
+  musicUrl=e.target.files[0]?URL.createObjectURL(e.target.files[0]):null;
+});
+function dims(){
+  const r=$('ratio').value,q=Number($('quality').value);
+  if(r==='16:9')return q===1024?[1820,1024]:[1280,720];
+  if(r==='1:1')return q===1024?[1024,1024]:[900,900];
+  return q===1024?[1024,1820]:[720,1280];
+}
+function fitCanvas(){const [w,h]=dims();if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}}
+function roundedRect(x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill()}
+function drawFrame(index,p){
+ fitCanvas();const w=canvas.width,h=canvas.height,t=clamp(p,0,1),im=bitmaps[index%Math.max(1,bitmaps.length)];
+ const effect=$('effect').value;
+ const g=ctx.createLinearGradient(0,0,w,h);g.addColorStop(0,'#090b16');g.addColorStop(.5,'#20162c');g.addColorStop(1,'#080a12');ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+ if(im){
+   const base=Math.max(w/im.width,h/im.height);
+   const zoom=effect==='zoom'?1+t*.19:1+.06*Math.sin(t*Math.PI);
+   const drift=(t-.5);
+   const scale=base*zoom;
+   const dw=im.width*scale,dh=im.height*scale;
+   let dx=(w-dw)/2,dy=(h-dh)/2;
+   if(effect==='pan'||effect==='cinematic')dx-= (dw-w)*(.15+.7*t);
+   if(effect==='orbit'){dx+=(dw-w)*.08*Math.sin(t*Math.PI*2);dy+=(dh-h)*.025*Math.cos(t*Math.PI*2)}
+   ctx.save();
+   if(effect==='orbit'||effect==='cinematic'){
+     ctx.translate(w/2,h/2);ctx.rotate(Math.sin(t*Math.PI*2)*.012);ctx.translate(-w/2,-h/2);
+   }
+   ctx.filter=effect==='warm'?'sepia(.22) saturate(1.2) contrast(1.04)':'saturate(1.08) contrast(1.04)';
+   ctx.drawImage(im,dx,dy,dw,dh);ctx.restore();
+   // cinematic vignette and moving light sweep
+   const vign=ctx.createRadialGradient(w/2,h*.45,Math.min(w,h)*.15,w/2,h*.45,Math.max(w,h)*.72);
+   vign.addColorStop(0,'rgba(0,0,0,0)');vign.addColorStop(1,'rgba(0,0,0,.62)');ctx.fillStyle=vign;ctx.fillRect(0,0,w,h);
+   const lx=((t*1.6)%1.4-.2)*w;
+   const shine=ctx.createLinearGradient(lx-w*.18,0,lx+w*.18,h);
+   shine.addColorStop(0,'rgba(255,220,150,0)');shine.addColorStop(.5,'rgba(255,220,150,.16)');shine.addColorStop(1,'rgba(255,220,150,0)');
+   ctx.fillStyle=shine;ctx.fillRect(0,0,w,h);
+   // subtle floating particles
+   for(let n=0;n<32;n++){
+     const x=((n*137.5+t*w*.12)%w),y=(n*83+(t*95))%h;
+     ctx.beginPath();ctx.arc(x,y,Math.max(1,w*.0015),0,Math.PI*2);ctx.fillStyle=`rgba(255,226,173,${.12+.22*Math.sin(t*6+n)})`;ctx.fill();
+   }
+   // product title card
+   const title=$('title').value.trim(),sub=$('subtitle').value.trim(),font=$('font').value;
+   const family=font==='serif'?'Georgia,serif':'system-ui,sans-serif';
+   ctx.textAlign='center';ctx.shadowColor='rgba(0,0,0,.85)';ctx.shadowBlur=w*.018;ctx.fillStyle='#fff';
+   ctx.font=`${font==='clean'?'600':'800'} ${Math.round(w*.064)}px ${family}`;
+   wrapText(title,w/2,h*.77,w*.84,w*.078);
+   ctx.font=`500 ${Math.round(w*.034)}px ${family}`;wrapText(sub,w/2,h*.87,w*.82,w*.05);
+   ctx.shadowBlur=0;ctx.fillStyle='#f5d69c';ctx.font=`700 ${Math.round(w*.024)}px system-ui`;ctx.fillText('PHATS • PREMIUM PRODUCT FILM',w/2,h*.95);
+   // scene transition overlay at boundaries
+   const edge=Math.min(t,1-t);if(edge<.055){ctx.fillStyle=`rgba(5,7,14,${(.055-edge)/.055*.45})`;ctx.fillRect(0,0,w,h)}
+ }else{
+   ctx.fillStyle='#fff';ctx.textAlign='center';ctx.font=`800 ${w*.06}px system-ui`;ctx.fillText('PHATS AI VIDEO',w/2,h/2);
+   ctx.font=`${w*.03}px system-ui`;ctx.fillText('Tải ảnh sản phẩm để bắt đầu',w/2,h/2+w*.07);
+ }
+}
+function wrapText(text,x,y,maxWidth,lineHeight){
+ if(!text)return;const words=text.split(/\s+/);let line='',lines=[];
+ for(const word of words){const test=line?line+' '+word:word;if(ctx.measureText(test).width>maxWidth&&line){lines.push(line);line=word}else line=test}
+ if(line)lines.push(line);lines.slice(0,4).forEach((l,i)=>ctx.fillText(l,x,y+i*lineHeight));
+}
+$('previewBtn').onclick=()=>{
+ if(!bitmaps.length){$('status').textContent='Hãy tải ít nhất một ảnh trước.';return}
+ let frame=0;clearInterval(previewTimer);
+ previewTimer=setInterval(()=>{const sec=(frame/25)%60;const idx=Math.min(bitmaps.length-1,Math.floor(sec/(60/bitmaps.length)));drawFrame(idx,(sec%(60/bitmaps.length))/(60/bitmaps.length));frame++},40);
+ setTimeout(()=>clearInterval(previewTimer),5000);$('status').textContent='Đang xem thử chuyển động 5 giây.';
+};
+$('ratio').onchange=()=>drawFrame(0,0);
+$('quality').onchange=()=>drawFrame(0,0);
+['title','subtitle','effect','font'].forEach(id=>$(id).addEventListener('input',()=>drawFrame(0,0)));
+async function createAudioTrack(){
+ const AC=window.AudioContext||window.webkitAudioContext;
+ if(!AC)return null;
+ const ac=new AC();await ac.resume();const dest=ac.createMediaStreamDestination();
+ if(musicUrl){
+   const audio=new Audio(musicUrl);audio.loop=true;audio.volume=.72;
+   const source=ac.createMediaElementSource(audio);const gain=ac.createGain();gain.gain.value=.72;
+   source.connect(gain);gain.connect(dest);gain.connect(ac.destination);await audio.play();
+   return {track:dest.stream.getAudioTracks()[0],stop:()=>{audio.pause();audio.src='';ac.close()}};
+ }
+ // A quiet, original synthesized ambient bed (no external copyrighted recording).
+ const master=ac.createGain();master.gain.value=.055;master.connect(dest);master.connect(ac.destination);
+ const notes=[110,164.81,220,164.81,130.81,196,261.63,196];
+ const oscs=[];
+ notes.forEach((hz,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=hz;g.gain.value=i%2?.22:.35;o.connect(g);g.connect(master);o.start();oscs.push(o)});
+ const lfo=ac.createOscillator(),lg=ac.createGain();lfo.frequency.value=.12;lg.gain.value=.012;lfo.connect(lg);lg.connect(master.gain);lfo.start();oscs.push(lfo);
+ return {track:dest.stream.getAudioTracks()[0],stop:()=>{oscs.forEach(o=>{try{o.stop()}catch(_){}});ac.close()}};
+}
+$('renderBtn').onclick=async()=>{
+ if(!bitmaps.length){$('status').textContent='Hãy tải ít nhất một ảnh trước.';return}
+ const btn=$('renderBtn');btn.disabled=true;$('download').hidden=true;$('result').hidden=true;
+ $('progress').hidden=false;$('progress').value=0;$('status').textContent='Đang dựng video 60 giây ở độ phân giải đã chọn. Vui lòng giữ Safari mở...';
+ let audio=null,stream=null;
+ try{
+   const candidates=['video/mp4;codecs=avc1.42E01E','video/mp4','video/webm;codecs=vp9','video/webm'];
+   const supported=candidates.find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t));
+   if(!supported)throw new Error('Safari hiện không hỗ trợ MediaRecorder. Hãy thử trình duyệt/thiết bị khác.');
+   audio=await createAudioTrack();
+   stream=canvas.captureStream(25);if(audio?.track)stream.addTrack(audio.track);
+   const recorder=new MediaRecorder(stream,{mimeType:supported,videoBitsPerSecond:Number($('quality').value)===1024?8000000:4500000,audioBitsPerSecond:192000});
+   const chunks=[];recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+   const done=new Promise((resolve,reject)=>{recorder.onstop=resolve;recorder.onerror=()=>reject(new Error('Không thể ghi video'))});
+   recorder.start(1000);
+   const fps=25,total=60*fps;let frame=0;
+   await new Promise(resolve=>{
+     const tick=()=>{
+       const sec=frame/fps,sceneLength=60/bitmaps.length;
+       const idx=Math.min(bitmaps.length-1,Math.floor(sec/sceneLength));
+       const local=(sec%sceneLength)/sceneLength;
+       drawFrame(idx,local);frame++;
+       $('progress').value=Math.round(frame/total*100);
+       if(frame>=total){resolve();return}
+       requestAnimationFrame(tick);
+     };tick();
+   });
+   recorder.stop();await done;
+   const blob=new Blob(chunks,{type:supported.split(';')[0]});
+   const url=URL.createObjectURL(blob);$('result').src=url;$('result').hidden=false;
+   const ext=supported.includes('mp4')?'mp4':'webm';
+   $('download').href=url;$('download').download='PHATS-AI-VIDEO-60S-1024p.'+ext;
+   $('download').textContent='Tải video '+ext.toUpperCase();$('download').hidden=false;
+   $('status').textContent=`Hoàn tất! Video 60 giây đã dựng xong. Độ phân giải: ${canvas.width} × ${canvas.height}. Định dạng: ${ext.toUpperCase()}.`;
+   $('progress').value=100;
+ }catch(err){$('status').textContent='Lỗi: '+err.message}
+ finally{if(stream)stream.getTracks().forEach(t=>t.stop());if(audio)audio.stop();btn.disabled=false}
+};
 drawFrame(0,0);
-})();
-</script></body></html>
+})();</script></body></html>
