@@ -2795,5 +2795,33 @@ wheel.querySelectorAll('.pdm-orbit-item').forEach(item=>item.addEventListener('c
 </style>
 
 <script id="pdm-service-modal-escape">document.addEventListener("keydown",function(e){if(e.key==="Escape")pdmCloseServiceModal();});</script>
+
+<style id="pdm-admin-orbit-compact-overrides">
+/* Compact floating admin control: keeps all 8 actions usable without covering the page. */
+#accountAdminTools.pdm-admin-orbit-card{
+  width:250px!important;height:250px!important;right:-80px!important;
+  bottom:calc(82px - 50px + env(safe-area-inset-bottom))!important;
+}
+#accountAdminTools .pdm-admin-orbit{width:250px!important;height:250px!important}
+#accountAdminTools .pdm-orbit-center{width:58px!important;height:58px!important;padding:4px!important}
+#accountAdminTools .pdm-orbit-center img{width:92%!important;height:92%!important}
+#accountAdminTools .pdm-orbit-item{width:68px!important;min-height:46px!important;padding:4px 3px!important;border-radius:11px!important;gap:1px!important}
+#accountAdminTools .pdm-orbit-item span{font-size:15px!important;line-height:1!important}
+#accountAdminTools .pdm-orbit-item b{font-size:8px!important;line-height:1.1!important}
+#accountAdminTools.pdm-admin-orbit-card .pdm-admin-orbit.is-open .pdm-orbit-item{transform:translate(-50%,-50%) rotate(calc(var(--i)*45deg)) translateY(calc(var(--orbit-size)*-.39)) rotate(calc(var(--i)*-45deg)) scale(1)}
+@media(max-width:380px){
+  #accountAdminTools.pdm-admin-orbit-card{width:230px!important;height:230px!important;right:-72px!important}
+  #accountAdminTools .pdm-admin-orbit{width:230px!important;height:230px!important}
+  #accountAdminTools .pdm-orbit-item{width:64px!important;min-height:44px!important}
+  #accountAdminTools.pdm-admin-orbit-card .pdm-admin-orbit.is-open .pdm-orbit-item{transform:translate(-50%,-50%) rotate(calc(var(--i)*45deg)) translateY(calc(var(--orbit-size)*-.39)) rotate(calc(var(--i)*-45deg)) scale(1)}
+}
+@media(min-width:700px){
+  #accountAdminTools.pdm-admin-orbit-card{width:260px!important;height:260px!important;right:12px!important;bottom:24px!important}
+  #accountAdminTools .pdm-admin-orbit{width:260px!important;height:260px!important}
+  #accountAdminTools .pdm-orbit-center{width:62px!important;height:62px!important}
+  #accountAdminTools .pdm-orbit-item{width:72px!important;min-height:48px!important}
+}
+</style>
+
 </body>
 </html>
