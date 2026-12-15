@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#17251d">
+<title>PHATS SURVIVAL — Web Alpha 0.2 HUD</title>
+<style>
+:root{--glass:rgba(14,20,24,.66);--line:rgba(255,255,255,.26);--txt:#f4f5f1;--muted:#c2c8c6;--green:#83b77c;--red:#dc665e;--gold:#e2bd58}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101a15;color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;touch-action:none}
+#game{position:fixed;inset:0;width:100%;height:100%;display:block;background:#263a2b}
+#shade{position:fixed;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(5,9,12,.28),transparent 23%,transparent 75%,rgba(5,9,12,.32))}
+.panel,.hudglass{background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 5px 18px #0005}
+#top{position:fixed;top:max(7px,env(safe-area-inset-top));left:8px;right:8px;display:flex;align-items:flex-start;justify-content:space-between;gap:8px;pointer-events:none}
+#mapPanel{width:190px;padding:6px;border-radius:5px;pointer-events:auto}
+.mapHead,.mapFoot{display:flex;justify-content:space-between;align-items:center;font-size:9px;gap:5px}
+.mapHead b{letter-spacing:1px}.mapHead span{color:#9edb9b;font-size:8px}
+#miniMap{display:block;width:100%;height:76px;background:linear-gradient(135deg,#334b38,#1b3027);border:1px solid #ffffff30;margin:4px 0}
+.mapFoot{color:#cbd3ca;font-size:8px}
+#teamPanel{position:absolute;left:205px;top:0;display:flex;align-items:center;gap:7px;padding:7px 9px;border-radius:5px;pointer-events:auto}
+.teamIcon{font-size:20px}.teamIcon+span{display:flex;flex-direction:column;font-size:9px}.teamIcon+span small{font-size:8px;color:var(--muted)}
+.tiny{background:#d5a52e;color:#172019;border:0;border-radius:3px;padding:5px 7px;font-size:9px;font-weight:800}
+#topRight{margin-left:auto;display:flex;align-items:flex-start;gap:6px;pointer-events:auto}
+.coin{padding:7px 10px;border-radius:5px;font-size:12px;color:#f1d27b}
+.weapon{min-width:185px;height:58px;border-radius:5px;padding:5px 10px;display:grid;grid-template-columns:36px 1fr;align-items:center}
+.weaponMark{font-size:30px;grid-row:span 2;text-align:center}.weaponName{font-size:11px;font-weight:800}.weapon small{font-size:8px;color:#b9c6bd}
+.mini{border:1px solid var(--line);background:var(--glass);color:var(--txt);border-radius:5px;padding:9px 10px;font-size:13px}
+#leftTools{position:fixed;left:10px;top:37%;display:flex;flex-direction:column;gap:8px}
+.hudButton{width:48px;height:52px;border-radius:50%;border:1px solid #ffffff50;background:#172128a8;color:white;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;box-shadow:0 3px 10px #0005}
+.hudButton strong{font-size:21px}.hudButton small{font-size:7px}
+#rightTools{position:fixed;right:14px;top:38%;display:flex;flex-direction:column;gap:10px}
+.roundAction{width:66px;height:66px;border-radius:50%;border:1px solid #ffffff55;background:#172128a8;color:white;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;box-shadow:0 3px 12px #0006}
+.roundAction strong{font-size:28px}.roundAction small{font-size:8px}
+#crosshair{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);font-size:31px;font-weight:200;color:#f5f7f0d9;text-shadow:0 1px 4px #000;pointer-events:none}
+#bottomStatus{position:fixed;left:50%;bottom:max(7px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(360px,48vw);padding:5px 9px;border-radius:5px;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:5px 8px}
+.hpLabel{font-size:10px;color:#f1e9df}.hpTrack{height:7px;border-radius:6px;background:#ffffff35;overflow:hidden}.hpTrack .fill{background:#e6e9df}
+.survivalMini{grid-column:1/3;display:flex;justify-content:space-around;font-size:9px;color:#d6dfd5}.survivalMini i{font-style:normal}
+#bottom{position:fixed;left:0;right:0;bottom:max(8px,env(safe-area-inset-bottom));height:140px;pointer-events:none}
+#joy{position:absolute;left:22px;bottom:4px;width:112px;height:112px;border-radius:50%;background:#17212878;border:1px solid #ffffff4d;pointer-events:auto;touch-action:none}
+#stick{position:absolute;left:35px;top:35px;width:42px;height:42px;border-radius:50%;background:#d9e0d5a8;border:1px solid #fff9;box-shadow:0 2px 10px #0006}
+#actions{position:absolute;right:92px;bottom:2px;display:grid;grid-template-columns:repeat(2,58px);gap:6px;pointer-events:auto}
+.act{height:48px;border-radius:50%;border:1px solid #ffffff55;background:#172128bb;color:var(--txt);font-size:8px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;touch-action:manipulation}
+.act strong{font-size:19px;line-height:20px}.act.primary{background:#75613bbd;border-color:#f3d08b99}
+#hint{position:fixed;left:50%;bottom:154px;transform:translateX(-50%);font-size:9px;color:#e6eee0bb;white-space:nowrap;text-shadow:0 1px 4px #000}
+#toast{position:fixed;top:100px;left:50%;transform:translateX(-50%);padding:8px 12px;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap;font-size:12px;z-index:4}
+.overlay{position:fixed;inset:0;background:#07100bd9;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}
+.dialog{width:min(440px,100%);max-height:82vh;overflow:auto;padding:18px}
+.dialog h2{font-size:18px;margin:0 0 8px}
+.dialog p{font-size:12px;color:var(--muted);line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:12px 0}
+.item{padding:12px;border:1px solid var(--line);border-radius:12px;background:#ffffff08;font-size:12px}
+.item b{display:block;font-size:14px;margin-bottom:4px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:8px 0}
+button{font:inherit;cursor:pointer}
+.btn{border:1px solid var(--line);border-radius:11px;padding:10px 12px;background:#536e4b;color:white;font-size:12px}
+.btn.secondary{background:#25362b}
+#start{z-index:8;display:flex}
+#start .dialog{text-align:center}
+.logo{font-size:25px;font-weight:900;letter-spacing:2px;margin:4px 0;color:#dce8d3}
+#start .btn{width:100%;padding:13px;margin-top:8px}
+#rotate{display:none;position:fixed;inset:0;z-index:10;background:#101a15;align-items:center;justify-content:center;text-align:center;padding:30px;font-size:14px}
+@media(orientation:portrait) and (max-width:600px){#rotate{display:flex}#top{top:max(5px,env(safe-area-inset-top))}#brand{min-width:94px;padding:7px}#brand b{font-size:10px}#stats{gap:3px;padding:7px} .stat label{font-size:8px}}
+@media(max-height:430px){#bottom{height:126px}#joy{width:100px;height:100px}#stick{left:31px;top:31px}#actions{grid-template-columns:repeat(2,56px)}.act{height:52px}#hint{bottom:132px}}
+</style>
+</head>
+<body>
+<canvas id="game"></canvas><div id="shade"></div>
+<div id="top">
+  <div id="mapPanel" class="hudglass">
+    <div class="mapHead"><b>PHATS SURVIVAL</b><span>● ĐANG KẾT NỐI</span></div>
+    <canvas id="miniMap" width="180" height="112"></canvas>
+    <div class="mapFoot"><span>RỪNG SƯƠNG</span><span id="coords">1200 : 900</span></div>
+  </div>
+  <div id="teamPanel" class="hudglass"><span class="teamIcon">♟</span><span><b>ĐỘI SINH TỒN</b><small>Người chơi 01 · Đơn</small></span><button class="tiny" id="quickBtn">⚙ CÀI ĐẶT</button></div>
+  <div id="topRight">
+    <div class="coin hudglass">◉ <b id="coinCount">25</b></div>
+    <div class="weapon hudglass"><span class="weaponMark">∞</span><span class="weaponName">🔪 DAO SINH TỒN</span><small id="weaponStatus">SẴN SÀNG</small></div>
+    <button class="mini hudglass" id="pauseBtn">⚙</button>
+  </div>
+</div>
+<div id="leftTools">
+  <button class="hudButton" id="bagBtn"><strong>🎒</strong><small>TÚI ĐỒ</small></button>
+  <button class="hudButton" id="medBtn"><strong>✚</strong><small>HỒI MÁU</small></button>
+  <button class="hudButton" id="mapMarkBtn"><strong>⌖</strong><small>ĐÁNH DẤU</small></button>
+</div>
+<div id="rightTools">
+  <button class="roundAction" id="runBtn"><strong>🏃</strong><small>CHẠY</small></button>
+  <button class="roundAction" id="jumpBtn"><strong>↟</strong><small>NHẢY</small></button>
+</div>
+<div id="crosshair">＋</div>
+<div id="bottomStatus" class="hudglass">
+  <div class="hpLabel">♥ <b id="hpText">100/100</b></div><div class="hpTrack"><div id="hp" class="fill"></div></div>
+  <div class="survivalMini"><span>🍖 <i id="foodText">100</i></span><span>💧 <i id="waterText">100</i></span><span>⚡ <i id="stamText">100</i></span></div>
+</div>
+<div id="toast" class="panel"></div>
+<div id="hint">Joystick trái: di chuyển · Nhặt / đánh ở bên phải</div>
+<div id="bottom">
+  <div id="joy"><div id="stick"></div></div>
+  <div id="actions">
+    <button class="act primary" id="attackBtn"><strong>⚔</strong>ĐÁNH</button>
+    <button class="act" id="useBtn"><strong>✋</strong>NHẶT</button>
+    <button class="act" id="eatBtn"><strong>🍓</strong>ĂN</button>
+    <button class="act" id="craftBtn"><strong>🪓</strong>CHẾ TẠO</button>
+  </div>
+</div>
+<div id="bag" class="overlay"><div class="dialog panel">
+  <div class="row"><h2>🎒 Túi đồ sinh tồn</h2><button class="mini close">✕</button></div>
+  <p>Vật phẩm bạn thu thập được trong chuyến đi.</p>
+  <div class="grid" id="items"></div>
+  <div class="row"><button class="btn" id="makeAxe">Chế tạo rìu (3 gỗ + 2 đá)</button><button class="btn secondary close">Đóng</button></div>
+  <p id="craftInfo"></p>
+</div></div>
+<div id="pause" class="overlay"><div class="dialog panel">
+  <div class="row"><h2>⏸ Tạm dừng</h2><button class="mini close">✕</button></div>
+  <p>Tiến trình được tự động lưu trên trình duyệt của thiết bị.</p>
+  <div class="row"><button class="btn" id="resume">Tiếp tục</button><button class="btn secondary" id="reset">Chơi lại</button></div>
+</div></div>
+<div id="start" class="overlay"><div class="dialog panel">
+  <div class="logo">PHATS SURVIVAL</div><p>WEB ALPHA 0.2<br>Hãy sống sót trong khu rừng bị bỏ hoang.</p>
+  <div class="grid"><div class="item">🌲<b>Rừng hoang</b>Thu thập tài nguyên</div><div class="item">🧟<b>Zombie</b>Tránh hoặc chiến đấu</div><div class="item">🎒<b>Sinh tồn</b>Quản lý đói và khát</div><div class="item">🪓<b>Chế tạo</b>Tạo rìu cơ bản</div></div>
+  <button class="btn" id="startBtn">BẮT ĐẦU SINH TỒN</button>
+  <p style="font-size:10px">Xoay iPhone sang ngang để chơi. Bản thử nghiệm lưu dữ liệu trên thiết bị.</p>
+</div></div>
+<div id="rotate">📱<br><br>Xoay iPhone sang ngang để sử dụng HUD sinh tồn.</div>
+<script>
+(()=>{
+"use strict";
+const canvas=document.getElementById('game'),ctx=canvas.getContext('2d');
+let W=960,H=540,dpr=1,started=false,paused=false,last=0,toastTimer=0;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const rand=(a,b)=>a+Math.random()*(b-a);
+const world={w:2400,h:1800};
+let player={x:1200,y:900,r:13,hp:100,food:100,water:100,stam:100,faceX:1,faceY:0,axe:false};
+let inv={wood:0,stone:0,berry:0};
+let trees=[],rocks=[],berries=[],zombies=[],decor=[];
+let joy={x:0,y:0,active:false,id:null},keys={};
+let day=0,gameOver=false,sprinting=false;
+function resize(){dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;canvas.width=Math.floor(W*dpr);canvas.height=Math.floor(H*dpr);canvas.style.width=W+'px';canvas.style.height=H+'px';ctx.setTransform(dpr,0,0,dpr,0,0)}
+window.addEventListener('resize',resize);resize();
+function seedWorld(){
+ trees=[];rocks=[];berries=[];zombies=[];decor=[];
+ for(let i=0;i<105;i++)trees.push({x:rand(80,world.w-80),y:rand(80,world.h-80),r:rand(19,31),hp:3});
+ for(let i=0;i<55;i++)rocks.push({x:rand(60,world.w-60),y:rand(60,world.h-60),r:rand(10,17),hp:2});
+ for(let i=0;i<48;i++)berries.push({x:rand(60,world.w-60),y:rand(60,world.h-60),r:10});
+ for(let i=0;i<9;i++)zombies.push({x:rand(100,world.w-100),y:rand(100,world.h-100),r:13,hp:40,speed:rand(24,34),hit:0});
+ for(let i=0;i<160;i++)decor.push({x:rand(0,world.w),y:rand(0,world.h),r:rand(1,3),c:Math.random()});
+}
+function save(){try{localStorage.setItem('phats_survival_a01',JSON.stringify({player,inv,day}))}catch(e){}}
+function load(){try{let d=JSON.parse(localStorage.getItem('phats_survival_a01')||'null');if(d){player={...player,...d.player};inv={...inv,...d.inv};day=d.day||0}}catch(e){}}
+function notify(s){let el=document.getElementById('toast');el.textContent=s;el.style.opacity=1;clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.style.opacity=0,1700)}
+function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+function nearest(list,max=52){let best=null,bd=max;for(const o of list){let d=dist(player,o);if(d<bd){best=o;bd=d}}return best}
+function updateHud(){
+ document.getElementById('hp').style.width=clamp(player.hp,0,100)+'%';
+ document.getElementById('hpText').textContent=Math.ceil(player.hp)+'/100';
+ document.getElementById('foodText').textContent=Math.ceil(player.food);
+ document.getElementById('waterText').textContent=Math.ceil(player.water);
+ document.getElementById('stamText').textContent=Math.ceil(player.stam);
+ drawMiniMap();
+}
+function drawMiniMap(){
+ const c=document.getElementById('miniMap');if(!c)return;const m=c.getContext('2d');
+ m.clearRect(0,0,c.width,c.height);m.fillStyle='#294232';m.fillRect(0,0,c.width,c.height);
+ for(const t of trees){m.fillStyle='#547a4d';m.fillRect(t.x/world.w*c.width,t.y/world.h*c.height,2,2)}
+ for(const z of zombies){m.fillStyle='#df7468';m.fillRect(z.x/world.w*c.width-1,z.y/world.h*c.height-1,4,4)}
+ m.fillStyle='#f3e7b5';m.beginPath();m.arc(player.x/world.w*c.width,player.y/world.h*c.height,4,0,Math.PI*2);m.fill();
+ document.getElementById('coords').textContent=Math.round(player.x)+' : '+Math.round(player.y);
+}
+function inventoryUI(){document.getElementById('items').innerHTML=`<div class="item">🪵<b>${inv.wood} gỗ</b>Nguyên liệu</div><div class="item">🪨<b>${inv.stone} đá</b>Nguyên liệu</div><div class="item">🍓<b>${inv.berry} quả mọng</b>Thực phẩm</div><div class="item">🪓<b>${player.axe?'Đã có':'Chưa có'} rìu</b>Dụng cụ</div>`}
+function show(id){document.getElementById(id).style.display='flex';paused=true}
+function hide(id){document.getElementById(id).style.display='none';paused=false}
+function resetGame(){localStorage.removeItem('phats_survival_a01');player={x:1200,y:900,r:13,hp:100,food:100,water:100,stam:100,faceX:1,faceY:0,axe:false};inv={wood:0,stone:0,berry:0};day=0;seedWorld();gameOver=false;hide('pause');hide('bag');notify('Bắt đầu hành trình mới!')}
+function collect(){let o=nearest(trees);if(o){o.hp--;inv.wood+=player.axe?2:1;if(o.hp<=0)trees.splice(trees.indexOf(o),1);notify('Đã thu thập gỗ');save();return}
+ o=nearest(rocks);if(o){o.hp--;inv.stone++;if(o.hp<=0)rocks.splice(rocks.indexOf(o),1);notify('Đã thu thập đá');save();return}
+ o=nearest(berries);if(o){berries.splice(berries.indexOf(o),1);inv.berry++;notify('Đã hái quả mọng');save();return}
+ notify('Không có tài nguyên ở gần')}
+function attack(){if(player.stam<8){notify('Không đủ thể lực');return}let z=nearest(zombies,65);if(!z){notify('Không có zombie trong tầm đánh');return}player.stam-=8;z.hp-=player.axe?28:16;if(z.hp<=0){zombies.splice(zombies.indexOf(z),1);notify('Zombie đã bị hạ!')}else notify('Đã đánh trúng zombie');save()}
+function eat(){if(inv.berry<=0){notify('Bạn không có quả mọng');return}inv.berry--;player.food=clamp(player.food+24,0,100);player.water=clamp(player.water+3,0,100);notify('Đã ăn quả mọng');save()}
+function craft(){if(player.axe){notify('Bạn đã có rìu');return}if(inv.wood>=3&&inv.stone>=2){inv.wood-=3;inv.stone-=2;player.axe=true;notify('Chế tạo thành công: Rìu đá')}else notify('Cần 3 gỗ và 2 đá')}
+function tick(dt){if(!started||paused||gameOver)return;day+=dt;
+ let dx=joy.x+(keys.ArrowRight?1:0)-(keys.ArrowLeft?1:0),dy=joy.y+(keys.ArrowDown?1:0)-(keys.ArrowUp?1:0);let m=Math.hypot(dx,dy);if(m>1){dx/=m;dy/=m}
+ if(m>.08&&player.stam>0){let sp=sprinting?215:145;player.x=clamp(player.x+dx*sp*dt,20,world.w-20);player.y=clamp(player.y+dy*sp*dt,20,world.h-20);player.faceX=dx;player.faceY=dy;player.stam=clamp(player.stam-(sprinting?15:7)*dt,0,100)}else player.stam=clamp(player.stam+11*dt,0,100);
+ player.food=clamp(player.food-.23*dt,0,100);player.water=clamp(player.water-.34*dt,0,100);
+ if(player.food<=0||player.water<=0)player.hp=clamp(player.hp-1.5*dt,0,100);
+ for(const z of zombies){let d=dist(player,z);if(d<360){let vx=(player.x-z.x)/Math.max(d,1),vy=(player.y-z.y)/Math.max(d,1);if(d>25){z.x+=vx*z.speed*dt;z.y+=vy*z.speed*dt}else{z.hit-=dt;if(z.hit<=0){player.hp-=7;z.hit=1.25;notify('Zombie đang tấn công!')}}}}
+ if(player.hp<=0){gameOver=true;show('pause');document.querySelector('#pause h2').textContent='☠️ Bạn đã gục ngã';document.querySelector('#pause p').textContent='Hành trình kết thúc. Bạn có thể chơi lại để thử sống sót lâu hơn.'}
+ if(Math.floor(day)%12===0&&Math.floor(day-dt)%12!==0)save();updateHud();
+}
+function drawTree(o){ctx.fillStyle='#594b36';ctx.fillRect(o.x-4,o.y-2,8,17);ctx.fillStyle='#294b35';ctx.beginPath();ctx.arc(o.x,o.y-8,o.r,0,Math.PI*2);ctx.fill();ctx.fillStyle='#3d6445';ctx.beginPath();ctx.arc(o.x-7,o.y-13,o.r*.62,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#8aa17a55';ctx.stroke()}
+function draw(){
+ ctx.clearRect(0,0,W,H);let camX=clamp(player.x-W/2,0,world.w-W),camY=clamp(player.y-H/2,0,world.h-H);
+ ctx.save();ctx.translate(-camX,-camY);
+ ctx.fillStyle='#344b37';ctx.fillRect(0,0,world.w,world.h);
+ for(let x=0;x<world.w;x+=100){ctx.strokeStyle='#82936b12';ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,world.h);ctx.stroke()}
+ for(let y=0;y<world.h;y+=100){ctx.strokeStyle='#82936b12';ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(world.w,y);ctx.stroke()}
+ for(const d of decor){ctx.fillStyle=d.c>.5?'#a4ad7b30':'#182d2080';ctx.beginPath();ctx.arc(d.x,d.y,d.r,0,7);ctx.fill()}
+ for(const b of berries){ctx.fillStyle='#426d43';ctx.beginPath();ctx.arc(b.x,b.y,11,0,7);ctx.fill();ctx.fillStyle='#b56c65';ctx.beginPath();ctx.arc(b.x+3,b.y-4,3,0,7);ctx.fill()}
+ for(const r of rocks){ctx.fillStyle='#858b7d';ctx.beginPath();ctx.ellipse(r.x,r.y,r.r*1.25,r.r*.85,-.3,0,7);ctx.fill();ctx.fillStyle='#b0b3a1';ctx.beginPath();ctx.arc(r.x-4,r.y-4,4,0,7);ctx.fill()}
+ for(const t of trees)drawTree(t);
+ for(const z of zombies){ctx.fillStyle='#17251d';ctx.beginPath();ctx.ellipse(z.x,z.y+5,12,8,0,0,7);ctx.fill();ctx.fillStyle='#9aab83';ctx.beginPath();ctx.arc(z.x,z.y,11,0,7);ctx.fill();ctx.fillStyle='#b84e43';ctx.fillRect(z.x-5,z.y-3,3,2);ctx.fillRect(z.x+3,z.y-3,3,2)}
+ ctx.fillStyle='#111';ctx.beginPath();ctx.ellipse(player.x,player.y+9,12,7,0,0,7);ctx.fill();ctx.fillStyle='#d4c5a2';ctx.beginPath();ctx.arc(player.x,player.y,10,0,7);ctx.fill();ctx.fillStyle='#526f53';ctx.beginPath();ctx.arc(player.x,player.y-2,9,Math.PI,Math.PI*2);ctx.fill();ctx.strokeStyle='#e8eadb';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(player.x,player.y);ctx.lineTo(player.x+player.faceX*17,player.y+player.faceY*17);ctx.stroke();
+ ctx.restore();
+ // fog vignette and compass
+ let g=ctx.createRadialGradient(W/2,H/2,Math.min(W,H)*.18,W/2,H/2,Math.max(W,H)*.72);g.addColorStop(0,'#0c160b00');g.addColorStop(1,'#0b150d99');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ ctx.fillStyle='#edf3e9aa';ctx.font='11px sans-serif';ctx.fillText('N ↑',W-37,82);
+}
+function loop(t){let dt=Math.min((t-last)/1000||0,.05);last=t;tick(dt);draw();requestAnimationFrame(loop)}
+// Joystick
+const joyEl=document.getElementById('joy'),stick=document.getElementById('stick');
+function joyMove(e){let r=joyEl.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,dx=e.clientX-cx,dy=e.clientY-cy,max=r.width*.34,m=Math.hypot(dx,dy);if(m>max){dx=dx/m*max;dy=dy/m*max}joy.x=dx/max;joy.y=dy/max;stick.style.transform=`translate(${dx}px,${dy}px)`}
+joyEl.addEventListener('pointerdown',e=>{joy.active=true;joy.id=e.pointerId;joyEl.setPointerCapture(e.pointerId);joyMove(e)});
+joyEl.addEventListener('pointermove',e=>{if(joy.active&&e.pointerId===joy.id)joyMove(e)});
+function joyEnd(e){if(e.pointerId===joy.id){joy.active=false;joy.x=joy.y=0;stick.style.transform='translate(0,0)'}}
+joyEl.addEventListener('pointerup',joyEnd);joyEl.addEventListener('pointercancel',joyEnd);
+document.getElementById('useBtn').onclick=collect;
+document.getElementById('runBtn').onclick=()=>{sprinting=!sprinting;document.getElementById('runBtn').style.background=sprinting?'#9b7948dd':'#172128a8';notify(sprinting?'Đã bật chạy nhanh':'Đã tắt chạy nhanh')};
+document.getElementById('jumpBtn').onclick=()=>{player.stam=clamp(player.stam-4,0,100);updateHud();notify('Nhảy!')};
+document.getElementById('medBtn').onclick=()=>{if(player.hp>=100){notify('Sinh mệnh đã đầy');return}player.hp=clamp(player.hp+25,0,100);updateHud();save();notify('Đã hồi 25 sinh mệnh')};
+document.getElementById('mapMarkBtn').onclick=()=>notify('Đã đánh dấu vị trí hiện tại');
+document.getElementById('quickBtn').onclick=()=>show('pause');document.getElementById('attackBtn').onclick=attack;document.getElementById('eatBtn').onclick=eat;document.getElementById('craftBtn').onclick=()=>{inventoryUI();show('bag')};
+document.getElementById('bagBtn').onclick=()=>{inventoryUI();show('bag')};
+document.getElementById('pauseBtn').onclick=()=>show('pause');
+document.querySelectorAll('.close').forEach(b=>b.onclick=()=>{hide('bag');hide('pause')});
+document.getElementById('resume').onclick=()=>hide('pause');document.getElementById('reset').onclick=resetGame;
+document.getElementById('makeAxe').onclick=()=>{craft();inventoryUI();save()};
+document.getElementById('startBtn').onclick=()=>{document.getElementById('start').style.display='none';started=true;paused=false;notify('Hãy tìm tài nguyên để sinh tồn!')};
+window.addEventListener('keydown',e=>{keys[e.key]=true;if(e.key==='e')collect();if(e.key===' ')attack()});
+window.addEventListener('keyup',e=>keys[e.key]=false);
+seedWorld();load();updateHud();inventoryUI();requestAnimationFrame(loop);
+})();
+</script>
+</body></html>
