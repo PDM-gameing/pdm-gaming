@@ -952,9 +952,13 @@ header.pdm-main-header{
 
 
 <style id="pdm-services-functional-css">
-#pdmServiceModal{position:fixed;inset:0;z-index:100260;display:none;align-items:center;justify-content:center;padding:12px;background:rgba(4,2,10,.84);backdrop-filter:blur(9px)}
+#pdmServiceModal{position:fixed;inset:0;z-index:100260;display:none;align-items:stretch;justify-content:stretch;padding:0;background:#090612;backdrop-filter:none;overflow:hidden}
 #pdmServiceModal.open{display:flex}
-#pdmServiceModal .pdm-service-modal-card{width:min(760px,100%);max-height:min(92dvh,900px);overflow:auto;text-align:left;padding:0;border:1px solid #75449a;border-radius:20px;background:linear-gradient(145deg,#1b1029,#100a1a);color:#f8f2ff;box-shadow:0 20px 70px #000b}
+#pdmServiceModal .pdm-service-modal-card{width:100%;height:100%;max-height:100dvh;min-height:100dvh;overflow-y:auto;overflow-x:hidden;text-align:left;padding:0;border:0;border-radius:0;background:linear-gradient(145deg,#1b1029,#100a1a);color:#f8f2ff;box-shadow:none;padding-bottom:calc(18px + env(safe-area-inset-bottom))}
+#pdmServiceModal .pdm-svc-head{padding:calc(13px + env(safe-area-inset-top)) 18px 14px}
+#pdmServiceModal .pdm-svc-body{width:100%;max-width:900px;margin:0 auto;padding:18px 18px calc(28px + env(safe-area-inset-bottom))}
+#pdmServiceModal .pdm-svc-x{flex:0 0 38px}
+@media(min-width:700px){#pdmServiceModal .pdm-svc-body{padding-left:28px;padding-right:28px}}
 .pdm-svc-head{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 17px;background:#1b1029f2;border-bottom:1px solid #59346e}
 .pdm-svc-head h3{margin:0;font-size:18px}.pdm-svc-x{width:35px;height:35px;border:1px solid #79509a;border-radius:50%;background:#2b1940;color:#fff;font-size:22px}
 .pdm-svc-body{padding:16px}.pdm-svc-body p,.pdm-svc-muted{color:#c9b8d9;line-height:1.55;font-size:13px}
@@ -1015,8 +1019,8 @@ header.pdm-main-header{
    <button type="button" onclick="pdmDrawerGo('chat-tps')"><span class="pdm-menu-icon pdm-community-symbol"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="url(#pc4)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9h24a10 10 0 0 1 10 10v9a10 10 0 0 1-10 10H17l-9 5v-8a10 10 0 0 1-2-6V19A10 10 0 0 1 16 9Z"/><path d="M15 20h16M15 27h12"/></g><defs><linearGradient id="pc4" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff58cb"/><stop offset="1" stop-color="#9b63ff"/></linearGradient></defs></svg></span><b>Chat TPS</b><i>›</i></button>
   </div>
   <div class="pdm-drawer-section-title">TRUNG TÂM PDM</div>
-  <button type="button" class="pdm-service-link" onclick="pdmOpenFeature('expenses')"><span class="pdm-service-emoji">💰</span><b>Quản lý chi tiêu & mục tiêu</b><i>›</i></button>
-  <button type="button" class="pdm-service-link" onclick="pdmOpenFeature('reels')"><span class="pdm-service-emoji">🎬</span><b>PHATS REELS</b><i>›</i></button>
+  <button type="button" class="pdm-service-link" onclick="pdmOpenFeature('expenses')"><span class="pdm-service-emoji pdm-service-svg"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="pdmPigGrad" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f04bbf"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs><path d="M8 18c0-6 7-10 16-10 8 0 14 4 16 10l4 2-3 6c0 8-7 13-17 13S7 34 7 26l-5-3 2-5 4 0Z" fill="url(#pdmPigGrad)"/><path d="M17 8 14 3c5-2 10 0 12 4" fill="none" stroke="#f7a5e8" stroke-width="3" stroke-linecap="round"/><circle cx="33" cy="18" r="2" fill="#fff"/><path d="M21 20h8m-4-4v8" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="16" cy="38" r="3" fill="#d8b4fe"/><circle cx="34" cy="38" r="3" fill="#d8b4fe"/></svg></span><b>Quản lý chi tiêu & mục tiêu</b><i>›</i></button>
+  <button type="button" class="pdm-service-link" onclick="pdmOpenFeature('reels')"><span class="pdm-service-emoji pdm-service-svg"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="pdmReelGrad" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f04bbf"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs><rect x="5" y="7" width="38" height="34" rx="7" fill="url(#pdmReelGrad)"/><path d="m8 9 9 0 7 10H15L8 9Zm17 0h8l7 10h-8l-7-10Zm12 0h3v10h-3l-7-10Z" fill="#f8d7ff" opacity=".95"/><path d="m20 22 12 7-12 7V22Z" fill="#fff"/></svg></span><b>PHATS REELS</b><i>›</i></button>
   <button type="button" class="pdm-service-link" onclick="pdmOpenFeature('fishing')"><span class="pdm-service-emoji">🎣</span><b>Game câu cá</b><i>›</i></button>
   <div class="pdm-drawer-section-title">KHÁM PHÁ DỊCH VỤ PHATS</div>
   <button type="button" class="pdm-service-link" onclick="pdmDrawerService('Tạo ảnh AI')"><span class="pdm-service-emoji pdm-service-svg"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="pdmI1" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ef49c2"/><stop offset="1" stop-color="#8c5cff"/></linearGradient></defs><path d="M24 3l4.8 14.2L43 22l-14.2 4.8L24 41l-4.8-14.2L5 22l14.2-4.8L24 3Z" fill="url(#pdmI1)"/><path d="M40 3l1.7 5.1L47 10l-5.3 1.8L40 17l-1.8-5.2L33 10l5.2-1.9L40 3Z" fill="#f08bdc"/><path d="M8 32l1.4 4.1L14 37.5l-4.6 1.6L8 44l-1.5-4.9L2 37.5l4.5-1.4L8 32Z" fill="#b78cff"/></svg></span><b>Tạo ảnh AI</b><i>›</i></button>
@@ -1140,7 +1144,7 @@ header.pdm-main-header{
 
 <!-- FIND PLAYER -->
 <section id="find" class="panel">
- <h2>🎮 Tìm đồng đội</h2>
+ <h2><span class="pdm-heading-icon pdm-icon-gamepad" aria-hidden="true"><svg viewBox="0 0 48 48"><defs><linearGradient id="pdmGameGrad" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f044bd"/><stop offset="1" stop-color="#8655ff"/></linearGradient></defs><path d="M14 13h20c7 0 12 6 13 15l1 7c.5 4-4 6-7 3l-7-6H14l-7 6c-3 3-7 1-7-3l1-7c1-9 6-15 13-15Z" fill="url(#pdmGameGrad)"/><path d="M13 20v12m-6-6h12" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="34" cy="23" r="2.5" fill="#fff"/><circle cx="39" cy="29" r="2.5" fill="#fff"/></svg></span> Tìm đồng đội</h2>
  <p class="muted">Tìm người chơi chung, lập team và kết bạn.</p>
  <div class="card">
   <div class="field">
@@ -1164,13 +1168,13 @@ header.pdm-main-header{
   </div>
  </div>
  <div id="players">
-  <h3>👥 Game thủ mới</h3>
+  <h3><span class="pdm-heading-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><defs><linearGradient id="pdmUsersGrad" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f044bd"/><stop offset="1" stop-color="#8655ff"/></linearGradient></defs><circle cx="24" cy="14" r="8" fill="url(#pdmUsersGrad)"/><circle cx="9" cy="19" r="6" fill="#bb62ee"/><circle cx="39" cy="19" r="6" fill="#bb62ee"/><path d="M9 42c0-10 5-16 15-16s15 6 15 16H9Z" fill="url(#pdmUsersGrad)"/><path d="M0 40c0-8 3-13 10-14m38 14c0-8-3-13-10-14" fill="none" stroke="#e879e8" stroke-width="5" stroke-linecap="round"/></svg></span> Game thủ mới</h3>
  </div>
 </section>
 
 <!-- PROFILE -->
 <section id="profile" class="panel">
- <h2>👤 Hồ sơ game thủ</h2>
+ <h2><span class="pdm-heading-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><defs><linearGradient id="pdmUserGrad" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f044bd"/><stop offset="1" stop-color="#8655ff"/></linearGradient></defs><circle cx="24" cy="15" r="10" fill="url(#pdmUserGrad)"/><path d="M5 45c1-12 8-19 19-19s18 7 19 19H5Z" fill="url(#pdmUserGrad)"/><path d="M15 34c5 4 13 4 18 0" fill="none" stroke="#f6c8ff" stroke-width="2"/></svg></span> Hồ sơ game thủ</h2>
  <div class="card">
   <div class="field">
    <label>Tên hiển thị</label>
@@ -1272,7 +1276,7 @@ header.pdm-main-header{
   <div class="field"><label>Điểm nổi bật / ưu đãi</label><textarea id="pdmAiPrompt" rows="4" maxlength="1500" placeholder="Mô tả công dụng, ưu điểm, giá bán, ưu đãi và lời kêu gọi mua hàng..."></textarea></div>
   <div class="field"><label>Thời lượng video</label><select id="pdmAiDuration"><option value="60">60 giây</option><option value="90">90 giây</option><option value="120">120 giây</option></select></div>
   <div class="field"><label>Tỷ lệ khung hình</label><select id="pdmAiRatio"><option value="9:16">9:16 – TikTok / Reels</option><option value="1:1">1:1 – Bài đăng vuông</option><option value="16:9">16:9 – YouTube</option></select></div>
-  <div class="wallet-balance"><div>Thanh toán bằng ví PDM</div><strong id="pdmAiBalance">Đang tải...</strong><small id="pdmAiPrice">Giá tạo video sẽ hiển thị khi quản trị viên cấu hình.</small></div>
+  <div class="wallet-balance"><div>Thanh toán bằng ví PDM</div><strong id="pdmAiBalance">Đang tải...</strong><small id="pdmAiPrice">Dịch vụ chỉ hoạt động khi quản trị viên bật dịch vụ, cấu hình giá và nhà cung cấp AI.</small></div>
   <button class="wallet-action" id="pdmAiCreateBtn" onclick="pdmAiCreateVideo()">🚀 Tạo video bằng AI</button>
   <p class="notice">Phí sẽ được trừ từ ví khi máy chủ chấp nhận yêu cầu. Nếu quá trình tạo video thất bại, hệ thống hoàn phí theo trạng thái giao dịch. Không gửi ảnh chứa thông tin cá nhân hoặc bí mật.</p>
   <div id="pdmAiStatus" class="muted" style="margin-top:12px" aria-live="polite"></div>
@@ -1343,7 +1347,7 @@ header.pdm-main-header{
 
 <!-- SELLER AREA -->
 <section id="seller" class="panel">
- <h2>🏪 Đăng ký bán tài khoản game</h2>
+ <h2><span class="pdm-heading-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><defs><linearGradient id="pdmShopGrad" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f044bd"/><stop offset="1" stop-color="#8655ff"/></linearGradient></defs><path d="M7 19h34v24H7z" fill="url(#pdmShopGrad)"/><path d="M4 18 9 6h30l5 12c0 5-8 7-11 2-3 5-11 5-14 0-4 5-15 3-15-2Z" fill="url(#pdmShopGrad)"/><path d="M17 43V29h14v14M13 13h22" fill="none" stroke="#f9d7ff" stroke-width="2.5" stroke-linejoin="round"/></svg></span> Đăng ký bán tài khoản game</h2>
  <div class="seller-commission"><strong>5%</strong><span>Phí nền tảng trên đơn bán hoàn tất</span><small>Người bán nhận 95% giá trị đơn hàng sau khi hoàn tất, trước các khoản phí khác nếu có.</small></div>
  <div class="card"><h3>Đăng ký trở thành người bán</h3>
   <div class="field"><label>Họ tên / tên cửa hàng</label><input id="sellerName" placeholder="Tên người bán hoặc cửa hàng">
@@ -1387,7 +1391,7 @@ header.pdm-main-header{
 
 <!-- CUSTOMER SUPPORT -->
 <section id="support" class="panel">
- <h2>🎧 Hỗ trợ khách hàng</h2>
+ <h2><span class="pdm-heading-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><defs><linearGradient id="pdmSupportGrad" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f044bd"/><stop offset="1" stop-color="#8655ff"/></linearGradient></defs><path d="M6 25a18 18 0 0 1 36 0" fill="none" stroke="url(#pdmSupportGrad)" stroke-width="6" stroke-linecap="round"/><rect x="3" y="23" width="10" height="16" rx="5" fill="url(#pdmSupportGrad)"/><rect x="35" y="23" width="10" height="16" rx="5" fill="url(#pdmSupportGrad)"/><path d="M39 37c-2 6-8 8-16 8" fill="none" stroke="#d879ff" stroke-width="3" stroke-linecap="round"/><circle cx="21" cy="45" r="3" fill="#f04bbf"/></svg></span> Hỗ trợ khách hàng</h2>
  <div class="card support-card"><h3>Chúng tôi sẵn sàng hỗ trợ</h3><p class="muted">Gửi yêu cầu để bộ phận PDM GAMING tiếp nhận và phản hồi.</p>
   <div class="field"><label>Chủ đề</label><select id="supportSubject"><option>Hỗ trợ đơn hàng</option><option>Nạp tiền / rút tiền</option><option>Tài khoản / đăng nhập</option><option>Đăng bán tài khoản</option><option>Báo lỗi website</option><option>Khác</option></select>
    <label>Nội dung cần hỗ trợ</label><textarea id="supportMessage" rows="5" placeholder="Mô tả vấn đề của bạn..."></textarea>
@@ -2968,8 +2972,8 @@ function render(t){
  if(t==='Quản lý mạng xã hội')return social();
  setBody('<p>Chức năng đang được chuẩn bị.</p>');
 }
-function imageAI(){setBody(`<p>Nhập mô tả, phong cách và kích thước mong muốn. Giá dự kiến: <b style="color:#f3a5dc">1.000đ / ảnh</b>.</p>${area('Mô tả hình ảnh','imgPrompt','Ví dụ: ảnh phong cảnh Đà Lạt lúc bình minh...')}${select('Phong cách','imgStyle',['Ảnh chân thực','Anime','3D','Điện ảnh','Minh họa','Sản phẩm thương mại'])}${select('Tỉ lệ ảnh','imgRatio',['1:1','4:5','16:9','9:16'])}<div class="pdm-svc-note">Đầu ra yêu cầu: độ phân giải 4K. Cần kết nối API tạo ảnh và cổng thanh toán để tạo ảnh, trừ tiền và giao ảnh tự động; hiện tại biểu mẫu ghi nhận yêu cầu, chưa tự thu phí.</div>${btn('Gửi yêu cầu tạo ảnh','pdmImageRequest()')}`)}
-window.pdmImageRequest=()=>{let p=get('imgPrompt');if(!p)return alert('Hãy nhập nội dung ảnh.');saveRequest('Tạo ảnh AI',{prompt:p,style:get('imgStyle'),ratio:get('imgRatio'),price:1000,resolution:'4K'});alert('Đã lưu yêu cầu tạo ảnh. Cần cấu hình API tạo ảnh và thanh toán để xử lý tự động.');};
+function imageAI(){setBody(`<p>Nhập mô tả, phong cách và kích thước mong muốn. Giá dự kiến: <b style="color:#f3a5dc">1.000đ / ảnh</b>.</p>${area('Mô tả hình ảnh','imgPrompt','Ví dụ: ảnh phong cảnh Đà Lạt lúc bình minh...')}${select('Phong cách','imgStyle',['Ảnh chân thực','Anime','3D','Điện ảnh','Minh họa','Sản phẩm thương mại'])}${select('Tỉ lệ ảnh','imgRatio',['1:1','4:5','16:9','9:16'])}<div class="pdm-svc-note">Đầu ra yêu cầu: độ phân giải 4K. Trạng thái: chưa kết nối API tạo ảnh và cổng thanh toán. Không trừ tiền và không tạo ảnh cho đến khi quản trị viên cấu hình nhà cung cấp, khóa API và phương thức thanh toán.</div>${btn('Gửi yêu cầu tạo ảnh','pdmImageRequest()')}`)}
+window.pdmImageRequest=()=>{let p=get('imgPrompt');if(!p)return alert('Hãy nhập nội dung ảnh.');saveRequest('Tạo ảnh AI',{prompt:p,style:get('imgStyle'),ratio:get('imgRatio'),price:1000,resolution:'4K',status:'waiting_for_admin_api'});alert('Đã ghi nhận bản nháp yêu cầu trên thiết bị. Website chưa kết nối API tạo ảnh và thanh toán nên chưa thể tạo ảnh hoặc trừ tiền.');};
 function travel(){setBody(`<p><b>PHATS TRAVEL</b> – lập kế hoạch chuyến đi, theo dõi ngân sách và khám phá điểm đến. Bản tích hợp giữ các nhóm tính năng từ dự án PHATS TRAVEL bạn đã gửi.</p><div class="pdm-svc-grid"><div class="pdm-svc-card"><h4>✈️ Lập lịch trình</h4>${field('Điểm đến','trDest','Ví dụ: Đà Nẵng – Hội An')}${field('Số ngày','trDays','3','number')}${field('Số người','trPeople','2','number')}${field('Ngân sách / người (VNĐ)','trBudget','5000000','number')}${select('Phong cách','trStyle',['Thoải mái','Tiết kiệm','Cao cấp','Khám phá'])}${btn('Tạo kế hoạch','pdmTravelPlan()')}</div><div class="pdm-svc-card"><h4>🧭 Khám phá nhanh</h4><p>Tra cứu điểm tham quan, khách sạn, nhà hàng và vé máy bay.</p>${btn('Tìm khách sạn ↗','window.open(\'https://www.booking.com/\',\'_blank\')',true)}${btn('Tìm vé máy bay ↗','window.open(\'https://www.google.com/travel/flights\',\'_blank\')',true)}${btn('Mở bản đồ ↗','window.open(\'https://www.google.com/maps\',\'_blank\')',true)}</div></div><div id="trResult"></div>`)}
 window.pdmTravelPlan=()=>{const d=get('trDest'),days=Math.max(1,Number(get('trDays'))||1),people=Math.max(1,Number(get('trPeople'))||1),budget=Math.max(0,Number(get('trBudget'))||0);if(!d)return alert('Nhập điểm đến.');let html=`<div class="pdm-svc-card" style="margin-top:12px"><h4>Hành trình: ${esc(d)}</h4><p>${days} ngày · ${people} người · ngân sách dự kiến ${(budget*people).toLocaleString('vi-VN')}đ</p>`;for(let i=1;i<=Math.min(days,14);i++)html+=`<div class="pdm-svc-row"><span><b>Ngày ${i}</b><small>${i===1?'Di chuyển, nhận phòng và khám phá trung tâm':i===days?'Tham quan nhẹ, mua sắm và trở về':'Tham quan điểm nổi bật, trải nghiệm ẩm thực địa phương'}</small></span></div>`;html+=`</div>`;$('trResult').innerHTML=html;saveRequest('PHATS TRAVEL',{destination:d,days,people,budget,style:get('trStyle')});};
 function membership(){const tiers=[['Bạc','100.000đ'],['Vàng','1.000.000đ'],['Bạch kim','10.000.000đ'],['Kim cương','100.000.000đ'],['Đen','500.000.000đ']];setBody(`<p>Thẻ thành viên được xét theo <b>tổng tiền nạp đã xác nhận</b>. Không tính số tiền người dùng tự nhập; cần đối chiếu giao dịch từ hệ thống thanh toán.</p><div class="pdm-svc-grid">${tiers.map(x=>`<div class="pdm-tier"><strong>💳 Thẻ ${x[0]}</strong><b>${x[1]}</b><small>Đặc quyền sẽ được quản trị viên cập nhật.</small></div>`).join('')}</div>${note('Cấp thẻ tự động chỉ hoạt động khi tích hợp dữ liệu nạp ví đã xác thực từ Supabase/SePay. Các mức trên là mốc tổng nạp tích lũy, không phải số dư ví.')}`)}
@@ -3047,7 +3051,7 @@ const $=id=>document.getElementById(id), esc=v=>String(v??'').replace(/[&<>"']/g
 const read=(k,d=[])=>{try{return JSON.parse(localStorage.getItem('pdm_fp_'+k))??d}catch(_){return d}},write=(k,v)=>localStorage.setItem('pdm_fp_'+k,JSON.stringify(v));
 let reelUrls=[]; const money=n=>Number(n||0).toLocaleString('vi-VN')+'đ';
 window.pdmOpenFeature=(name)=>{if(typeof window.togglePdmDrawer==='function')window.togglePdmDrawer(false);$('pdmFeatureOverlay').classList.add('open');$('pdmFeatureOverlay').setAttribute('aria-hidden','false');document.body.style.overflow='hidden';if(name==='expenses')renderExpenses();if(name==='reels')renderReels();if(name==='fishing')renderFishing();};
-window.pdmCloseFeature=()=>{$('pdmFeatureOverlay').classList.remove('open');$('pdmFeatureOverlay').setAttribute('aria-hidden','true');document.body.style.overflow='';reelUrls.forEach(URL.revokeObjectURL);reelUrls=[];};
+window.pdmCloseFeature=()=>{clearTimeout(window.pdmFishTimer);window.pdmFishState='idle';$('pdmFeatureOverlay').classList.remove('open');$('pdmFeatureOverlay').setAttribute('aria-hidden','true');document.body.style.overflow='';reelUrls.forEach(URL.revokeObjectURL);reelUrls=[];};
 function set(title,html){$('pdmFeatureTitle').textContent=title;$('pdmFeatureContent').innerHTML=html;}
 function field(label,id,type='text',placeholder=''){return `<div class="pdm-fp-field"><label for="${id}">${label}</label><input id="${id}" type="${type}" placeholder="${placeholder}" ${type==='number'?'min="0"':''}></div>`}
 function btn(label,fn,extra=''){return `<button class="pdm-fp-btn" ${extra} onclick="${fn}">${label}</button>`}
@@ -3067,8 +3071,7 @@ async function renderReels(){const vids=await getVideos(),likes=read('likes',[])
 window.pdmFpUploadReel=async()=>{const f=$('fpReelFile').files[0];if(!f||!f.type.startsWith('video/'))return alert('Hãy chọn một tệp video.');if(f.size>150*1024*1024)return alert('Video tối đa 150MB.');try{const db=await openDB(),rec={id:'r'+Date.now()+Math.random().toString(16).slice(2),blob:f,user:$('fpReelUser').value.trim()||'PDM User',caption:$('fpReelCaption').value.trim(),created:Date.now()};await new Promise((res,rej)=>{const q=db.transaction('videos','readwrite').objectStore('videos').add(rec);q.onsuccess=res;q.onerror=()=>rej(q.error)});renderReels()}catch(e){alert('Không lưu được video trên thiết bị: '+e.message)}};
 window.pdmFpLike=id=>{let a=read('likes');a=a.includes(id)?a.filter(x=>x!==id):[...a,id];write('likes',a);renderReels()};window.pdmFpSave=id=>{let a=read('saves');a=a.includes(id)?a.filter(x=>x!==id):[...a,id];write('saves',a);renderReels()};window.pdmFpFollow=user=>{let a=read('follows');a=a.includes(user)?a.filter(x=>x!==user):[...a,user];write('follows',a);renderReels()};window.pdmFpComment=id=>{const input=$('fpComment-'+id),text=input.value.trim();if(!text)return;const a=read('comments',{});a[id]=a[id]||[];a[id].push({user:'Bạn',text});write('comments',a);renderReels()};window.pdmFpShare=async id=>{const url=location.href+'#reels-'+id;try{if(navigator.share)await navigator.share({title:'PHATS REELS',url});else{await navigator.clipboard.writeText(url);alert('Đã sao chép liên kết trang.')}}catch(_){}};
 // Simple casual fishing game, entirely separate from wallet/payment balances.
-function renderFishing(){const st=read('fishing',{coins:0,caught:0,rod:1,bag:[]});set('Game câu cá',`<div class="pdm-fp-card pdm-fp-grid"><div><small>Xu giải trí</small><div class="pdm-fp-total">🪙 ${st.coins}</div></div><div><small>Cá đã câu</small><div class="pdm-fp-total">🐟 ${st.caught}</div></div></div><div class="pdm-fp-card"><div class="pdm-fish-pond"><button onclick="pdmFpFish()" aria-label="Câu cá">🎣</button></div><p class="pdm-fp-muted" style="text-align:center">Chạm vào cần câu để thả câu. Mỗi lượt sẽ có kết quả ngẫu nhiên.</p><div id="fpFishResult" style="text-align:center;font-size:18px;font-weight:800"></div></div><div class="pdm-fp-card"><b>🛠 Cần câu cấp ${st.rod}</b><p>Hiệu quả câu cá tăng nhẹ theo cấp cần.</p>${btn('Nâng cấp cần câu · '+(100*st.rod)+' xu','pdmFpUpgrade()')}<h3>🎒 Túi cá</h3><div class="pdm-fp-list">${st.bag.slice(-8).reverse().map(x=>`<div class="pdm-fp-row"><span>${x.emoji} ${x.name}</span><b>+${x.value} xu</b></div>`).join('')||'<small class="pdm-fp-muted">Chưa câu được cá nào.</small>'}</div><p class="pdm-fp-muted">Xu chỉ dùng trong trò chơi, không quy đổi thành tiền và không liên quan đến ví PDM.</p></div>`)}
-window.pdmFpFish=()=>{const fish=[['Cá rô','https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQwYHXx6hfvDMOAsFyzYWQmBiGBfZMciTWnvHiFNYhhDA&s=10',5],['Cá chép','https://cdn.pixabay.com/photo/2024/08/04/22/49/fish-8945352_640.png',10],['Cá vàng','🐡',20],['Cá ngừ','https://thumbs.dreamstime.com/b/fresh-skipjack-tuna-fish-isolated-white-background-perfect-seafood-culinary-themes-skipjack-tuna-fish-366844299.jpg',35],['Cá huyền thoại','🦈',100]],f=fish[Math.random()<.04?4:Math.floor(Math.random()*4)],st=read('fishing',{coins:0,caught:0,rod:1,bag:[]}),value=f[2]*st.rod;st.coins+=value;st.caught++;st.bag.push({name:f[0],emoji:f[1],value});write('fishing',st);renderFishing();$('fpFishResult').textContent=`Câu được ${f[1]} ${f[0]} · +${value} xu!`;};window.pdmFpUpgrade=()=>{const st=read('fishing',{coins:0,caught:0,rod:1,bag:[]}),cost=100*st.rod;if(st.coins<cost)return alert('Bạn chưa đủ xu để nâng cấp.');st.coins-=cost;st.rod++;write('fishing',st);renderFishing()};
+function renderFishing(){const st=read('fishing',{coins:0,caught:0,rod:1,bag:[]});const waiting=window.pdmFishState==='waiting',bite=window.pdmFishState==='bite';set('Game câu cá',`<div class="pdm-fp-card pdm-fp-grid"><div><small>Xu giải trí</small><div class="pdm-fp-total">🪙 ${st.coins}</div></div><div><small>Cá đã câu</small><div class="pdm-fp-total">🐟 ${st.caught}</div></div></div><div class="pdm-fp-card"><div class="pdm-fish-pond ${waiting?'is-waiting':''} ${bite?'is-bite':''}"><button id="pdmFishAction" onclick="${bite?'pdmFpReel()':waiting?'':'pdmFpFish()'}" ${waiting?'disabled':''} aria-label="${bite?'Kéo cần câu':'Quăng cần câu'}">${bite?'‼️':waiting?'🎣':'🎣'}</button></div><p class="pdm-fp-muted" style="text-align:center" id="fpFishHint">${bite?'CẦN ĐANG RUNG! BẤM KÉO CẦN NGAY':waiting?'Đã thả câu. Hãy chờ cá cắn câu…':'Bấm vào cần câu để quăng cần, chờ cần rung rồi kéo cá lên.'}</p><div id="fpFishResult" style="text-align:center;font-size:16px;font-weight:800;min-height:24px"></div></div><div class="pdm-fp-card"><b>🛠 Cần câu cấp ${st.rod}</b><p> Cần câu cấp cao tăng nhẹ cơ hội gặp cá tốt. </p>${btn('Nâng cấp cần câu · '+Math.round(300*Math.pow(st.rod,1.65)).toLocaleString('vi-VN')+' xu','pdmFpUpgrade()')}<h3>🎒 Túi cá</h3><div class="pdm-fp-list">${st.bag.slice(-8).reverse().map(x=>`<div class="pdm-fp-row"><span>${x.emoji} ${x.name}</span><b>+${x.value} xu</b></div>`).join('')||'<small class="pdm-fp-muted">Chưa câu được cá nào.</small>'}</div><p class="pdm-fp-muted">Xu chỉ dùng trong trò chơi, không quy đổi thành tiền và không liên quan đến ví PDM.</p></div>`)} window.pdmFishState='idle';window.pdmFishTimer=null;window.pdmFpFish=()=>{if(window.pdmFishState!=='idle')return;window.pdmFishState='waiting';renderFishing();const hint=$('fpFishHint');if(hint)hint.textContent='🎣 Đã quăng cần! Đợi cá cắn câu…';window.pdmFishTimer=setTimeout(()=>{if(!document.getElementById('pdmFeatureOverlay')?.classList.contains('open'))return;window.pdmFishState='bite';renderFishing();},3500+Math.random()*5500);};window.pdmFpReel=()=>{if(window.pdmFishState!=='bite')return;clearTimeout(window.pdmFishTimer);window.pdmFishState='idle';const fish=[['Cá rô','🐟',1],['Cá chép','🐠',2],['Cá vàng','🐡',3],['Cá ngừ','🐟',4],['Cá huyền thoại','🦈',12]],st=read('fishing',{coins:0,caught:0,rod:1,bag:[]}),chance=Math.min(.10,.015*st.rod),f=fish[Math.random()<chance?4:Math.floor(Math.random()*4)],value=Math.max(1,Math.round(f[2]*(1+st.rod*.12)));st.coins+=value;st.caught++;st.bag.push({name:f[0],emoji:f[1],value});write('fishing',st);renderFishing();const result=$('fpFishResult');if(result)result.textContent=`🎉 Kéo lên được ${f[1]} ${f[0]} · +${value} xu!`;};window.pdmFpUpgrade=()=>{const st=read('fishing',{coins:0,caught:0,rod:1,bag:[]}),cost=Math.round(300*Math.pow(st.rod,1.65));if(st.coins<cost)return alert('Chưa đủ xu! Cần '+cost.toLocaleString('vi-VN')+' xu để nâng cấp cần câu.');st.coins-=cost;st.rod++;write('fishing',st);renderFishing();};
 })();
 </script>
 <style id="pdm-admin-orbit-nearer-center">
@@ -3079,3 +3082,27 @@ window.pdmFpFish=()=>{const fish=[['Cá rô','https://encrypted-tbn0.gstatic.com
 
 </body>
 </html>
+
+<style id="pdm-chat-compact-fix">
+#chat .chatbox{padding:10px!important;gap:8px!important;max-height:360px!important;overflow-y:auto!important;border-radius:18px!important}
+#chat .chatbox .message{max-width:88%!important;width:fit-content!important;min-width:0!important;padding:9px 12px!important;margin:5px 0!important;border-radius:14px!important;font-size:13px!important;line-height:1.35!important;box-shadow:0 3px 12px #0003!important}
+#chat .chatbox .message b{font-size:12px!important}
+#chat .chatinput{gap:8px!important}
+#chat .chatinput input{min-height:44px!important;padding:10px 13px!important;font-size:14px!important}
+#chat .chat-send-btn{width:48px!important;height:44px!important;flex:0 0 48px!important}
+.pdm-heading-icon{display:inline-flex;vertical-align:middle;width:34px;height:34px;margin-right:5px;align-items:center;justify-content:center;filter:drop-shadow(0 0 7px #c43dff66)}
+.pdm-heading-icon svg{width:100%;height:100%;display:block}
+.pdm-service-link .pdm-service-svg svg{width:25px;height:25px;display:block}
+#pdmServiceModal .pdm-svc-note{overflow-wrap:anywhere}
+</style>
+
+<style id="pdm-fishing-gameplay-fix">
+.pdm-fish-pond{position:relative;min-height:260px;border-radius:22px;background:radial-gradient(circle at 50% 38%,#277b96 0,#17456d 42%,#101e43 100%);border:1px solid #6fa8d6;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.pdm-fish-pond:before{content:"";position:absolute;inset:0;background:repeating-radial-gradient(ellipse at 50% 110%,transparent 0 25px,#8ddfff18 26px 28px);pointer-events:none}
+.pdm-fish-pond button{position:relative;z-index:1;width:100%;height:100%;min-height:260px;border:0;background:transparent;font-size:78px;filter:drop-shadow(0 8px 12px #071326);animation:pdmRodIdle 2s ease-in-out infinite}
+.pdm-fish-pond button:disabled{opacity:1;cursor:wait}
+.pdm-fish-pond.is-waiting button{animation:pdmRodWait 1.3s ease-in-out infinite}
+.pdm-fish-pond.is-bite{box-shadow:inset 0 0 0 3px #ff5ccf,0 0 24px #f044bd88;animation:pdmWaterBite .25s linear infinite alternate}
+.pdm-fish-pond.is-bite button{animation:pdmBiteShake .12s linear infinite;font-size:88px}
+@keyframes pdmRodIdle{50%{transform:translateY(-6px) rotate(-4deg)}}@keyframes pdmRodWait{50%{transform:translateY(-3px) rotate(3deg)}}@keyframes pdmBiteShake{0%{transform:rotate(-9deg) scale(1.02)}100%{transform:rotate(9deg) scale(1.08)}}@keyframes pdmWaterBite{to{filter:brightness(1.25)}}
+</style>
