@@ -867,6 +867,10 @@ header.pdm-main-header{
 .pdm-service-link .pdm-service-emoji.pdm-service-svg{width:36px;height:36px;flex:0 0 36px;border:1px solid rgba(205,112,255,.26);border-radius:11px;background:linear-gradient(145deg,rgba(139,70,194,.25),rgba(224,64,174,.16));box-shadow:inset 0 0 12px rgba(180,91,255,.09),0 0 9px rgba(172,62,255,.12)}
 .pdm-service-link .pdm-service-emoji.pdm-service-svg svg{display:block;width:29px;height:29px;overflow:visible;filter:drop-shadow(0 0 4px rgba(212,83,255,.35))}
 
+
+/* PHATS SURVIVAL menu entry — separate page, same pattern as ai-video.html */
+.pdm-survival-menu-link{color:inherit;cursor:pointer}
+.pdm-survival-menu-link:hover{filter:brightness(1.12)}
 </style>
 <style>
 /* PDM GAMING - matching supplied account illustrations */
@@ -1022,6 +1026,7 @@ header.pdm-main-header{
   <button type="button" class="pdm-service-link" onclick="pdmOpenFeature('expenses')"><span class="pdm-service-emoji pdm-service-svg"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="pdmPigGrad" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f04bbf"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs><path d="M8 18c0-6 7-10 16-10 8 0 14 4 16 10l4 2-3 6c0 8-7 13-17 13S7 34 7 26l-5-3 2-5 4 0Z" fill="url(#pdmPigGrad)"/><path d="M17 8 14 3c5-2 10 0 12 4" fill="none" stroke="#f7a5e8" stroke-width="3" stroke-linecap="round"/><circle cx="33" cy="18" r="2" fill="#fff"/><path d="M21 20h8m-4-4v8" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="16" cy="38" r="3" fill="#d8b4fe"/><circle cx="34" cy="38" r="3" fill="#d8b4fe"/></svg></span><b>Quản lý chi tiêu & mục tiêu</b><i>›</i></button>
   <button type="button" class="pdm-service-link" onclick="pdmOpenFeature('reels')"><span class="pdm-service-emoji pdm-service-svg"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="pdmReelGrad" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f04bbf"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs><rect x="5" y="7" width="38" height="34" rx="7" fill="url(#pdmReelGrad)"/><path d="m8 9 9 0 7 10H15L8 9Zm17 0h8l7 10h-8l-7-10Zm12 0h3v10h-3l-7-10Z" fill="#f8d7ff" opacity=".95"/><path d="m20 22 12 7-12 7V22Z" fill="#fff"/></svg></span><b>PHATS REELS</b><i>›</i></button>
   <button type="button" class="pdm-service-link" onclick="pdmOpenFeature('fishing')"><span class="pdm-service-emoji">🎣</span><b>Game câu cá</b><i>›</i></button>
+  <a class="pdm-service-link pdm-survival-menu-link" href="./phats-survival.html" style="text-decoration:none;display:flex;align-items:center"><span class="pdm-service-emoji">🧟</span><b>PHATS SURVIVAL</b><i>›</i></a>
   <div class="pdm-drawer-section-title">KHÁM PHÁ DỊCH VỤ PHATS</div>
   <button type="button" class="pdm-service-link" onclick="pdmDrawerService('Tạo ảnh AI')"><span class="pdm-service-emoji pdm-service-svg"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="pdmI1" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ef49c2"/><stop offset="1" stop-color="#8c5cff"/></linearGradient></defs><path d="M24 3l4.8 14.2L43 22l-14.2 4.8L24 41l-4.8-14.2L5 22l14.2-4.8L24 3Z" fill="url(#pdmI1)"/><path d="M40 3l1.7 5.1L47 10l-5.3 1.8L40 17l-1.8-5.2L33 10l5.2-1.9L40 3Z" fill="#f08bdc"/><path d="M8 32l1.4 4.1L14 37.5l-4.6 1.6L8 44l-1.5-4.9L2 37.5l4.5-1.4L8 32Z" fill="#b78cff"/></svg></span><b>Tạo ảnh AI</b><i>›</i></button>
   <button type="button" class="pdm-service-link" onclick="pdmDrawerService('PHATS TREVAL')"><span class="pdm-service-emoji pdm-service-svg"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="pdmI2" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ee54c4"/><stop offset="1" stop-color="#8b65ff"/></linearGradient></defs><path d="M4 25 44 8 29 42l-7-13-18-4Z" fill="url(#pdmI2)"/><path d="m22 29 22-21-15 34-7-13Z" fill="#f2a4e5" opacity=".65"/></svg></span><b>PHATS TREVAL</b><i>›</i></button>
@@ -2991,44 +2996,8 @@ function render(t){
  if(t==='Quản lý mạng xã hội')return social();
  setBody('<p>Chức năng đang được chuẩn bị.</p>');
 }
-function imageAI(){setBody(`<p>Tạo ảnh bằng <b style="color:#f3a5dc">Pollinations AI Classic</b>. Giá dịch vụ: <b style="color:#ff83c8">1.000đ / ảnh</b>. Phí được trừ từ ví PDM GAMING sau khi giữ chỗ giao dịch thành công; nếu tạo ảnh thất bại, hệ thống tự hoàn tiền.</p>${area('Mô tả hình ảnh','imgPrompt','Ví dụ: phong cảnh Đà Lạt lúc bình minh, ánh sáng điện ảnh...')}${select('Phong cách','imgStyle',['Ảnh chân thực','Anime','3D','Điện ảnh','Minh họa','Sản phẩm thương mại'])}${select('Tỉ lệ ảnh','imgRatio',['1:1','4:5','16:9','9:16'])}<div class="pdm-svc-note">API miễn phí có thể giới hạn lượt, tốc độ và độ phân giải; không cam kết 4K. Phí PDM GAMING là 1.000đ cho mỗi ảnh tạo thành công.</div>${btn('Tạo ảnh • 1.000đ','pdmImageRequest()')}<div id="pdmImageStatus" class="pdm-svc-muted" aria-live="polite" style="margin-top:12px"></div><div id="pdmImageResult"></div>`)}
-window.pdmImageRequest=async()=>{
- const prompt=get('imgPrompt');if(!prompt)return alert('Hãy nhập mô tả hình ảnh.');
- const status=$('pdmImageStatus'),out=$('pdmImageResult'),button=document.querySelector('#pdmServiceContent .pdm-svc-btn:not(.secondary)');
- if(window.pdmImageBusy)return;window.pdmImageBusy=true;if(button){button.disabled=true;button.textContent='Đang xử lý...';}
- let transactionId=null,charged=false;
- const finish=()=>{window.pdmImageBusy=false;if(button){button.disabled=false;button.textContent='Tạo ảnh • 1.000đ';}};
- try{
-  const {data:{user},error:userError}=await window.sb.auth.getUser();if(userError)throw userError;if(!user)throw new Error('Vui lòng đăng nhập trước khi tạo ảnh.');
-  if(status)status.textContent='Đang kiểm tra số dư và giữ phí 1.000đ trong ví...';
-  transactionId=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():('img-'+Date.now()+'-'+Math.random().toString(16).slice(2));
-  const {data:charge,error:chargeError}=await window.sb.rpc('pdm_ai_image_charge',{p_transaction_id:transactionId});
-  if(chargeError)throw new Error('Chưa cài đặt chức năng thanh toán ảnh trong Supabase: '+chargeError.message);
-  if(charge&&charge.ok===false)throw new Error(charge.message||'Số dư ví không đủ 1.000đ.');
-  charged=true;
-  const styles={'Ảnh chân thực':'photorealistic, realistic photography','Anime':'anime art style','3D':'high quality 3D render','Điện ảnh':'cinematic lighting, cinematic composition','Minh họa':'digital illustration','Sản phẩm thương mại':'commercial product photography'};
-  const ratios={'1:1':[768,768],'4:5':[686,858],'16:9':[1024,576],'9:16':[576,1024]};
-  const ratio=get('imgRatio')||'1:1',[width,height]=ratios[ratio]||ratios['1:1'];
-  const fullPrompt=prompt+', '+(styles[get('imgStyle')]||'high quality image')+', detailed, clean composition';
-  const seed=Math.floor(Math.random()*1000000000);
-  const url='https://image.pollinations.ai/prompt/'+encodeURIComponent(fullPrompt)+'?width='+width+'&height='+height+'&seed='+seed+'&safe=true';
-  if(status)status.textContent='Đã giữ phí 1.000đ. Đang tạo ảnh...';
-  if(out)out.innerHTML='<div class="pdm-svc-card"><div class="pdm-svc-muted">Đang tạo ảnh...</div><img id="pdmGeneratedImage" alt="Ảnh AI đang được tạo" style="display:block;width:100%;height:auto;max-height:70vh;object-fit:contain;border-radius:14px;margin-top:10px;background:#100b19"></div>';
-  const img=$('pdmGeneratedImage');if(!img)throw new Error('Không tìm thấy vùng hiển thị ảnh.');
-  await new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(new Error('Hết thời gian chờ tạo ảnh. Phí sẽ được hoàn lại.')),120000);img.onload=()=>{clearTimeout(timer);resolve();};img.onerror=()=>{clearTimeout(timer);reject(new Error('Nhà cung cấp không tạo được ảnh hoặc đang giới hạn lượt. Phí sẽ được hoàn lại.'));};img.src=url;});
-  const {data:complete,error:completeError}=await window.sb.rpc('pdm_ai_image_complete',{p_transaction_id:transactionId});if(completeError||complete?.ok===false)throw new Error('Ảnh đã tạo nhưng chưa xác nhận được giao dịch. Hệ thống sẽ xử lý hoàn phí; '+(completeError?.message||complete?.message||''));
-  charged=false;
-  if(status)status.textContent='Tạo ảnh thành công! Đã thu 1.000đ từ ví PDM GAMING.';
-  if(out)out.insertAdjacentHTML('beforeend','<div class="pdm-svc-actions" style="margin-top:10px"><a class="pdm-svc-btn" href="'+url+'" target="_blank" rel="noopener" download="pdm-ai-image.jpg">Mở / tải ảnh</a></div>');
-  localStorage.setItem('pdm_ai_image_last',String(Date.now()));saveRequest('Tạo ảnh AI',{prompt,style:get('imgStyle'),ratio,resolution:width+'x'+height,provider:'Pollinations AI Classic',price:1000,status:'completed',imageUrl:url,transactionId});
-  if(typeof loadWallet==='function')await loadWallet();
- }catch(err){
-  let message=err?.message||'Lỗi không xác định';
-  if(charged&&transactionId){try{const {data:refund,error:refundError}=await window.sb.functions.invoke('pdm-ai-image-refund',{body:{transaction_id:transactionId,reason:message.slice(0,300)}});if(refundError)throw refundError;if(refund&&refund.ok===false)throw new Error(refund.message||'Hoàn tiền chưa xác nhận');message+=' Ví đã được hoàn 1.000đ.';}catch(refundErr){message+=' CẢNH BÁO: chưa xác nhận được hoàn tiền; vui lòng liên hệ quản trị viên. '+(refundErr?.message||'');}}
-  if(status)status.textContent='Không thể tạo ảnh: '+message;if(out)out.innerHTML='';if(typeof loadWallet==='function')try{await loadWallet();}catch(_){ }
- }finally{finish();}
-};
-window.pdmImageFailed=()=>{const status=$('pdmImageStatus');if(status)status.textContent='Không tải được ảnh. Hãy thử lại sau.';};
+function imageAI(){setBody(`<p>Nhập mô tả, phong cách và kích thước mong muốn. Giá dự kiến: <b style="color:#f3a5dc">1.000đ / ảnh</b>.</p>${area('Mô tả hình ảnh','imgPrompt','Ví dụ: ảnh phong cảnh Đà Lạt lúc bình minh...')}${select('Phong cách','imgStyle',['Ảnh chân thực','Anime','3D','Điện ảnh','Minh họa','Sản phẩm thương mại'])}${select('Tỉ lệ ảnh','imgRatio',['1:1','4:5','16:9','9:16'])}<div class="pdm-svc-note">Đầu ra yêu cầu: độ phân giải 4K. Trạng thái: chưa kết nối API tạo ảnh và cổng thanh toán. Không trừ tiền và không tạo ảnh cho đến khi quản trị viên cấu hình nhà cung cấp, khóa API và phương thức thanh toán.</div>${btn('Gửi yêu cầu tạo ảnh','pdmImageRequest()')}`)}
+window.pdmImageRequest=()=>{let p=get('imgPrompt');if(!p)return alert('Hãy nhập nội dung ảnh.');saveRequest('Tạo ảnh AI',{prompt:p,style:get('imgStyle'),ratio:get('imgRatio'),price:1000,resolution:'4K',status:'waiting_for_admin_api'});alert('Đã ghi nhận bản nháp yêu cầu trên thiết bị. Website chưa kết nối API tạo ảnh và thanh toán nên chưa thể tạo ảnh hoặc trừ tiền.');};
 function travel(){setBody(`<p><b>PHATS TRAVEL</b> – lập kế hoạch chuyến đi, theo dõi ngân sách và khám phá điểm đến. Bản tích hợp giữ các nhóm tính năng từ dự án PHATS TRAVEL bạn đã gửi.</p><div class="pdm-svc-grid"><div class="pdm-svc-card"><h4>✈️ Lập lịch trình</h4>${field('Điểm đến','trDest','Ví dụ: Đà Nẵng – Hội An')}${field('Số ngày','trDays','3','number')}${field('Số người','trPeople','2','number')}${field('Ngân sách / người (VNĐ)','trBudget','5000000','number')}${select('Phong cách','trStyle',['Thoải mái','Tiết kiệm','Cao cấp','Khám phá'])}${btn('Tạo kế hoạch','pdmTravelPlan()')}</div><div class="pdm-svc-card"><h4>🧭 Khám phá nhanh</h4><p>Tra cứu điểm tham quan, khách sạn, nhà hàng và vé máy bay.</p>${btn('Tìm khách sạn ↗','window.open(\'https://www.booking.com/\',\'_blank\')',true)}${btn('Tìm vé máy bay ↗','window.open(\'https://www.google.com/travel/flights\',\'_blank\')',true)}${btn('Mở bản đồ ↗','window.open(\'https://www.google.com/maps\',\'_blank\')',true)}</div></div><div id="trResult"></div>`)}
 window.pdmTravelPlan=()=>{const d=get('trDest'),days=Math.max(1,Number(get('trDays'))||1),people=Math.max(1,Number(get('trPeople'))||1),budget=Math.max(0,Number(get('trBudget'))||0);if(!d)return alert('Nhập điểm đến.');let html=`<div class="pdm-svc-card" style="margin-top:12px"><h4>Hành trình: ${esc(d)}</h4><p>${days} ngày · ${people} người · ngân sách dự kiến ${(budget*people).toLocaleString('vi-VN')}đ</p>`;for(let i=1;i<=Math.min(days,14);i++)html+=`<div class="pdm-svc-row"><span><b>Ngày ${i}</b><small>${i===1?'Di chuyển, nhận phòng và khám phá trung tâm':i===days?'Tham quan nhẹ, mua sắm và trở về':'Tham quan điểm nổi bật, trải nghiệm ẩm thực địa phương'}</small></span></div>`;html+=`</div>`;$('trResult').innerHTML=html;saveRequest('PHATS TRAVEL',{destination:d,days,people,budget,style:get('trStyle')});};
 function membership(){const tiers=[['Bạc','100.000đ'],['Vàng','1.000.000đ'],['Bạch kim','10.000.000đ'],['Kim cương','100.000.000đ'],['Đen','500.000.000đ']];setBody(`<p>Thẻ thành viên được xét theo <b>tổng tiền nạp đã xác nhận</b>. Không tính số tiền người dùng tự nhập; cần đối chiếu giao dịch từ hệ thống thanh toán.</p><div class="pdm-svc-grid">${tiers.map(x=>`<div class="pdm-tier"><strong>💳 Thẻ ${x[0]}</strong><b>${x[1]}</b><small>Đặc quyền sẽ được quản trị viên cập nhật.</small></div>`).join('')}</div>${note('Cấp thẻ tự động chỉ hoạt động khi tích hợp dữ liệu nạp ví đã xác thực từ Supabase/SePay. Các mức trên là mốc tổng nạp tích lũy, không phải số dư ví.')}`)}
